@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JustDNS</title>
-<meta name="description" content="JustDNS: freier, selbst gehosteter DNS-Filter. Werbung, Tracker und Phishing weg, für jedes Gerät im Netz.">
+<meta name="description" content="JustDNS: selbst gehosteter DNS-Filter. Werbung, Tracker und Phishing weg, für jedes Gerät im Netz.">
 <link rel="preload" href="fonts/bricolage-grotesque-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <meta name="theme-color" content="#05090a">
 <link rel="canonical" href="https://www.justdns.justfuture.at/">
+<link rel="alternate" hreflang="de" href="https://www.justdns.justfuture.at/">
+<link rel="alternate" hreflang="en" href="https://www.justdns.justfuture.at/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.justdns.justfuture.at/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.justdns.justfuture.at/">
 <meta property="og:title" content="JustDNS">
-<meta property="og:description" content="Freier, selbst gehosteter DNS-Filter. Werbung, Tracker und Phishing weg, für jedes Gerät im Netz.">
+<meta property="og:description" content="Selbst gehosteter DNS-Filter. Werbung, Tracker und Phishing weg, für jedes Gerät im Netz.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230e1a1a'/%3E%3Ccircle cx='256' cy='256' r='150' fill='none' stroke='%233fd69a' stroke-width='40'/%3E%3Ccircle cx='256' cy='256' r='54' fill='%233fd69a'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -71,6 +74,12 @@ a{color:inherit}
   .jd-menu{display:inline-flex;align-items:center}
   .jd-nav .jd-cta{display:none}
 }
+.jd-lang{display:inline-flex;align-items:center;gap:2px;height:38px;padding:0 4px;border:1px solid var(--line-2);border-radius:999px;font:600 13px/1 var(--f-mono);letter-spacing:.06em}
+.jd-lang a,.jd-lang span{padding:8px 10px;border-radius:999px;text-decoration:none;color:var(--muted)}
+.jd-lang span{background:rgba(63,214,154,.14);color:var(--signal)}
+.jd-lang a:hover{color:var(--text)}
+@media (max-width:980px){.jd-lang{margin-left:auto}.jd-menu{margin-left:8px}}
+.jd-nav ul{order:2}.jd-lang{order:3}.jd-nav .jd-cta{order:4}.jd-menu{order:5}
 .jd-progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--signal-deep),var(--signal));z-index:60}
 </style>
 <script>
@@ -95,6 +104,7 @@ window.JD=(()=>{
 <nav class="jd-nav" id="jdNav" aria-label="Hauptnavigation">
   <div class="jd-wrap">
     <a class="jd-brand" href="#top" aria-label="JustDNS Startseite"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0e1a1a" stroke="rgba(160,220,195,.25)" stroke-width="8"/><circle cx="256" cy="256" r="150" fill="none" stroke="#3fd69a" stroke-width="40"/><circle cx="256" cy="256" r="54" fill="#3fd69a"/></svg>JustDNS</a>
+    <div class="jd-lang" role="group" aria-label="Sprache"><span aria-current="true">DE</span><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a></div>
     <button class="jd-menu" id="jdMenu" aria-expanded="false" aria-controls="jdNavList">Menü</button>
     <ul id="jdNavList">
       <li><a href="#durchleuchten">Privatsphäre</a></li>
@@ -1517,7 +1527,7 @@ window.JD=(()=>{
 .cf-svg text{font-family:var(--f-mono);fill:var(--muted);font-size:11.5px}
 .cf-svg .cf-t-name{font-family:var(--f-body);font-weight:650;font-size:13.5px;fill:var(--text)}
 .cf-svg .cf-t-small{font-size:11px;fill:var(--muted)}
-.cf-svg .cf-t-dim{font-size:10.5px;fill:var(--dim);letter-spacing:.04em}
+.cf-svg .cf-t-dim{font-size:11px;fill:var(--dim);letter-spacing:.04em}
 .cf-svg .cf-base{fill:none;stroke:rgba(160,220,195,.16);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .cf-svg .cf-lit{fill:none;stroke:var(--signal);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .45s var(--ease);filter:drop-shadow(0 0 6px rgba(63,214,154,.55))}
 .cf-svg .cf-lit.cf-on{opacity:1}
@@ -1606,7 +1616,7 @@ window.JD=(()=>{
 .cf-log .cf-c{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
 .cf-log .cf-ip{color:var(--text);overflow-wrap:anywhere;min-width:0;transition:color .3s,font-size .3s}
 .cf-log .cf-nm{display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 8px;border-radius:7px;background:rgba(63,214,154,.12);border:1px solid rgba(63,214,154,.4);color:var(--signal);overflow-wrap:anywhere;transition:opacity .35s var(--ease),transform .35s var(--ease)}
-.cf-log .cf-nm small{font:600 9.5px/1 var(--f-mono);letter-spacing:.08em;padding:3px 5px;border-radius:4px;background:var(--signal);color:#04110c}
+.cf-log .cf-nm small{font:600 11px/1 var(--f-mono);letter-spacing:.08em;padding:3px 5px;border-radius:4px;background:var(--signal);color:#04110c}
 .cf-log .cf-own{display:inline-flex;padding:2px 8px;border-radius:7px;border:1px solid var(--line-2);color:var(--text)}
 .cf-log .cf-d{color:var(--text);overflow-wrap:anywhere;min-width:0}
 .cf-log .cf-b{font-family:var(--f-body);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
@@ -3266,6 +3276,244 @@ window.JD=(()=>{
 })();
 </script>
 
+<!-- rekursiv -->
+<style>
+.rk-root{padding:clamp(96px,11vw,160px) 0;position:relative}
+.rk-top{text-align:center}
+.rk-pill{display:inline-flex;align-items:center;gap:8px;border:1px dashed rgba(242,180,74,.55);color:var(--amber);border-radius:999px;padding:8px 14px;font:600 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.rk-pill i{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.rk-top .jd-lead{margin:0 auto}
+.rk-seg{display:inline-flex;margin:34px auto 0;padding:5px;border:1px solid var(--line-2);border-radius:999px;background:var(--bg-2)}
+.rk-seg button{appearance:none;border:0;background:none;color:var(--muted);font:600 15px/1.1 var(--f-body);padding:12px 20px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
+.rk-seg button small{display:block;font:500 11px/1.2 var(--f-mono);letter-spacing:.08em;opacity:.75;margin-top:3px}
+.rk-seg button[aria-pressed="true"]{background:var(--signal);color:#04110c}
+.rk-seg button[data-m="fwd"][aria-pressed="true"]{background:var(--amber)}
+
+.rk-board{position:relative;margin-top:28px;border:1px solid var(--line);border-radius:var(--r-l);background:linear-gradient(180deg,#0b1514,#070d0e);padding:clamp(18px,3vw,40px)}
+.rk-stage{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(40px,.5fr) minmax(0,1.25fr);align-items:center}
+.rk-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rk-card{position:relative;z-index:1;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px;transition:border-color .45s,opacity .45s,transform .45s var(--ease)}
+.rk-me{border-color:rgba(63,214,154,.5)}
+.rk-me .rk-ask{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg-2)}
+.rk-kicker{font:500 11.5px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.rk-card h3{margin:6px 0 4px;font:700 19px/1.2 var(--f-display);letter-spacing:-.01em}
+.rk-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45}
+.rk-dom{font:500 14px/1.4 var(--f-mono);color:var(--text);overflow-wrap:anywhere}
+.rk-check{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rk-check span{font:500 12px/1 var(--f-mono);padding:7px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--dim);transition:all .4s}
+.rk-check span.rk-on{border-color:var(--signal);color:var(--signal);background:rgba(63,214,154,.08)}
+
+.rk-col{display:grid;gap:14px}
+.rk-st.rk-dim{opacity:.38}
+.rk-st.rk-act{border-color:var(--signal);box-shadow:0 0 0 1px var(--signal) inset}
+.rk-fwdmode .rk-st.rk-act{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.rk-qaw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.rk-st.rk-show .rk-qaw{grid-template-rows:1fr}
+.rk-qa{display:grid;gap:6px;padding-top:12px;min-height:0;overflow:hidden}
+.rk-qa div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;font-size:14px;line-height:1.4}
+.rk-qa b{font:500 11px/1.6 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.rk-qa span{color:var(--text)}
+.rk-qa .rk-dom{font:600 14px/1.4 var(--f-mono);letter-spacing:0;text-transform:none;color:var(--signal)}
+.rk-learn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:500 12.5px/1.3 var(--f-mono);color:var(--signal);border:1px solid rgba(63,214,154,.4);border-radius:999px;padding:6px 10px;opacity:0;transition:opacity .4s}
+.rk-st.rk-done .rk-learn{opacity:1}
+.rk-learn s{text-decoration:none;color:transparent;background:repeating-linear-gradient(90deg,rgba(160,220,195,.25) 0 6px,transparent 6px 8px);border-radius:3px}
+.rk-roots{display:flex;gap:3px;margin-top:10px;flex-wrap:wrap}
+.rk-roots i{font:500 10.5px/18px var(--f-mono);font-style:normal;width:18px;text-align:center;border-radius:5px;background:var(--bg-2);color:var(--dim);border:1px solid var(--line)}
+.rk-roots i.rk-hit{color:#04110c;background:var(--signal);border-color:var(--signal)}
+
+.rk-prov{display:none}
+.rk-fwdmode .rk-prov{display:block}
+.rk-fwdmode .rk-rec{display:none}
+.rk-prov{border-color:rgba(242,180,74,.45)}
+.rk-ledger{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.rk-ledger li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font:500 13.5px/1.35 var(--f-mono);color:var(--amber);animation:rk-in .45s var(--ease)}
+.rk-ledger li em{font-style:normal;color:var(--dim)}
+.rk-ledger li span{overflow-wrap:anywhere}
+.rk-ledger-empty{color:var(--dim);font-size:14px;padding:10px 0}
+@keyframes rk-in{from{opacity:0;transform:translateY(6px)}}
+
+.rk-cap{margin-top:clamp(22px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:clamp(18px,2.4vw,26px)}
+.rk-num{font:700 clamp(40px,4.5vw,60px)/1 var(--f-display);letter-spacing:-.04em;color:var(--signal);min-width:1.2em;font-variant-numeric:tabular-nums}
+.rk-fwdmode .rk-num{color:var(--amber)}
+.rk-captxt{font:600 clamp(18px,1.7vw,23px)/1.35 var(--f-display);letter-spacing:-.01em;min-height:2.7em;display:flex;align-items:center}
+.rk-ctl{display:flex;align-items:center;gap:10px}
+.rk-dots{display:flex;gap:6px}
+.rk-dots button{appearance:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--muted);font:600 12px/1 var(--f-mono);cursor:pointer;transition:all .3s}
+.rk-dots button[aria-current="step"]{background:var(--signal);border-color:var(--signal);color:#04110c}
+.rk-fwdmode .rk-dots button[aria-current="step"]{background:var(--amber);border-color:var(--amber)}
+.rk-play{appearance:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:none;color:var(--text);font:600 13.5px/1 var(--f-body);cursor:pointer;white-space:nowrap}
+.rk-play:hover,.rk-dots button:hover{border-color:var(--signal)}
+
+.rk-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,44px)}
+.rk-sum div{border-top:1px solid var(--line);padding-top:14px}
+.rk-sum b{display:block;font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.rk-sum span{font:700 clamp(19px,1.9vw,25px)/1.25 var(--f-display);letter-spacing:-.015em;color:var(--signal);transition:color .4s}
+.rk-fwdmode .rk-sum span{color:var(--amber)}
+.rk-note{margin:22px 0 0;color:var(--dim);font-size:14.5px;max-width:80ch}
+.rk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:860px){
+  .rk-stage{grid-template-columns:1fr;gap:34px}
+  .rk-gap{display:none}
+  .rk-cap{grid-template-columns:auto minmax(0,1fr)}
+  .rk-ctl{grid-column:1/-1;justify-content:space-between}
+  .rk-sum{grid-template-columns:1fr}
+  .rk-seg{display:flex;width:100%}.rk-seg button{flex:1;padding:12px 10px}
+}
+@media (prefers-reduced-motion:reduce){.rk-card,.rk-qaw,.rk-learn,.rk-seg button{transition:none}.rk-ledger li{animation:none}}
+</style>
+<section id="rekursiv" class="rk-root" aria-labelledby="rk-h">
+  <div class="jd-wrap">
+    <div class="rk-top">
+      <span class="rk-pill"><i></i>Geplant · Modul Rekursiver Resolver</span>
+      <h2 class="jd-h2" id="rk-h">Frag die Quelle. <span class="jd-grad">Nicht den Mittelsmann.</span></h2>
+      <p class="jd-lead">Jede Webseite hat eine Adresse, die erst nachgeschlagen werden muss. Heute erledigt das ein Anbieter für dich und sieht dabei alles. Mit dem geplanten Modul schlägt JustDNS selbst nach, Schritt für Schritt, und jeder Beteiligte erfährt nur ein kleines Stück.</p>
+      <div class="rk-seg" role="group" aria-label="Wie JustDNS nachschlägt">
+        <button type="button" data-m="fwd" aria-pressed="false">Heute<small>über einen Anbieter</small></button>
+        <button type="button" data-m="rec" aria-pressed="true">Geplant<small>JustDNS schlägt selbst nach</small></button>
+      </div>
+    </div>
+
+    <div class="rk-board" id="rk-board">
+      <div class="rk-stage" id="rk-stage">
+        <svg class="rk-svg" id="rk-svg" aria-hidden="true"></svg>
+        <div class="rk-card rk-me" id="rk-me">
+          <div class="rk-kicker">Bei dir zu Hause</div>
+          <h3>JustDNS</h3>
+          <p>Dein Handy möchte eine Seite öffnen und fragt JustDNS nach der Adresse.</p>
+          <div class="rk-ask"><div class="rk-kicker">Gesucht</div><div class="rk-dom">shop.meine-bank.at</div></div>
+          <div class="rk-check" aria-hidden="true"><span id="rk-ck1">Adresse gefunden</span><span id="rk-ck2">DNSSEC geprüft</span><span id="rk-ck3">gemerkt</span></div>
+        </div>
+        <div class="rk-gap" aria-hidden="true"></div>
+        <div class="rk-col">
+          <div class="rk-card rk-st rk-rec" data-s="1">
+            <div class="rk-kicker">Station 1 · Root-Server</div>
+            <h3>Das Verzeichnis aller Endungen</h3>
+            <p>Weiß, wer für .at, .com oder .de zuständig ist. Mehr nicht.</p>
+            <div class="rk-roots" aria-hidden="true"><i>a</i><i>b</i><i>c</i><i>d</i><i>e</i><i>f</i><i>g</i><i>h</i><i>i</i><i>j</i><i class="rk-hit">k</i><i>l</i><i>m</i></div>
+            <div class="rk-qaw"><div class="rk-qa"><div><b>Frage</b><span>Wer kümmert sich um <b class="rk-dom">.at</b>?</span></div><div><b>Antwort</b><span>Frag die Verwaltung von .at.</span></div></div></div>
+            <div class="rk-learn">Erfährt nur: <span><s>shop.meine-bank</s>.at</span></div>
+          </div>
+          <div class="rk-card rk-st rk-rec" data-s="2">
+            <div class="rk-kicker">Station 2 · Verwaltung der Endung</div>
+            <h3>Zuständig für alles mit .at</h3>
+            <p>Weiß, welcher Server eine bestimmte .at-Adresse betreut.</p>
+            <div class="rk-qaw"><div class="rk-qa"><div><b>Frage</b><span>Wer betreut <b class="rk-dom">meine-bank.at</b>?</span></div><div><b>Antwort</b><span>Frag den Server von meine-bank.at.</span></div></div></div>
+            <div class="rk-learn">Erfährt nur: <span><s>shop.</s>meine-bank.at</span></div>
+          </div>
+          <div class="rk-card rk-st rk-rec" data-s="3">
+            <div class="rk-kicker">Station 3 · Server der Bank</div>
+            <h3>Kennt die genaue Adresse</h3>
+            <p>Wird von der Bank selbst betrieben und gibt die Antwort mit Unterschrift.</p>
+            <div class="rk-qaw"><div class="rk-qa"><div><b>Frage</b><span>Adresse von <b class="rk-dom">shop.meine-bank.at</b>?</span></div><div><b>Antwort</b><span>192.0.2.10, digital unterschrieben.</span></div></div></div>
+            <div class="rk-learn">Beantwortet nur seine eigene Adresse</div>
+          </div>
+          <div class="rk-card rk-st rk-prov" data-s="p">
+            <div class="rk-kicker">Ein Anbieter, z. B. ein öffentlicher DNS-Dienst</div>
+            <h3>Erledigt alles für dich</h3>
+            <p>Bekommt jede Frage aus deinem Netz im Ganzen. So entsteht eine Liste.</p>
+            <p style="margin-top:14px;color:var(--text);font-weight:600">Was der Anbieter heute über dein Netz weiß</p>
+            <ul class="rk-ledger" id="rk-ledger"><li class="rk-ledger-empty">Noch nichts.</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="rk-cap">
+        <div class="rk-num" id="rk-num" aria-hidden="true">1</div>
+        <p class="rk-captxt" id="rk-cap" aria-live="polite"></p>
+        <div class="rk-ctl"><div class="rk-dots" id="rk-dots" role="group" aria-label="Schritte"></div><button type="button" class="rk-play" id="rk-play">Nochmal abspielen</button></div>
+      </div>
+    </div>
+
+    <div class="rk-sum" aria-live="polite">
+      <div><b>Wer die ganze Liste sieht</b><span id="rk-s1"></span></div>
+      <div><b>Wer prüft, ob die Antwort echt ist</b><span id="rk-s2"></span></div>
+      <div><b>Wovon du abhängig bist</b><span id="rk-s3"></span></div>
+    </div>
+    <p class="rk-note">Geplant und noch nicht verfügbar. Das Modul wird wie jedes andere optional sein: einschalten, fertig. Wer lieber einen Anbieter nutzt, behält Profile, DoT und Conditional Forwarding wie gewohnt.</p>
+  </div>
+</section>
+<script>
+(()=>{
+  const root=document.getElementById('rekursiv'),board=document.getElementById('rk-board'),stage=document.getElementById('rk-stage'),svg=document.getElementById('rk-svg');
+  const me=document.getElementById('rk-me'),cap=document.getElementById('rk-cap'),num=document.getElementById('rk-num'),dotsEl=document.getElementById('rk-dots'),ledger=document.getElementById('rk-ledger');
+  const sts=[...root.querySelectorAll('.rk-st')],ck=[1,2,3].map(i=>document.getElementById('rk-ck'+i));
+  const NS='http://www.w3.org/2000/svg';
+  const STEPS={
+    rec:[
+      {s:0,t:'Dein Handy will shop.meine-bank.at öffnen und fragt JustDNS nach der Adresse.'},
+      {s:1,t:'JustDNS fragt ein Verzeichnis: Wer kümmert sich um .at? Mehr verrät es nicht.'},
+      {s:2,t:'Dann die Verwaltung von .at: Wer betreut meine-bank.at? Das „shop.“ bleibt geheim.'},
+      {s:3,t:'Erst der Server der Bank bekommt die ganze Frage und antwortet mit Unterschrift.'},
+      {s:4,t:'JustDNS prüft die Unterschrift und merkt sich die Adresse. Niemand kennt die ganze Liste.'}
+    ],
+    fwd:[
+      {s:0,t:'Dein Handy will shop.meine-bank.at öffnen und fragt JustDNS nach der Adresse.'},
+      {s:'p',add:['08:12','shop.meine-bank.at'],t:'JustDNS reicht die Frage komplett an einen Anbieter weiter. Der kennt sie jetzt.'},
+      {s:'p',add:['12:40','arzt-termine.at'],t:'Und die nächste. Und die nächste. Jeder Name aus deinem Netz landet beim selben Anbieter.'},
+      {s:'p',add:['21:05','jobsuche.example'],t:'Verschlüsselt unterwegs, aber am anderen Ende entsteht ein Bild deines Alltags.'},
+      {s:'p',add:['23:48','dating.example'],t:'Bequem, aber du musst dem Anbieter vertrauen, dass er nichts damit macht.'}
+    ]};
+  const SUM={rec:['Niemand. Jeder sieht nur ein Stück.','JustDNS selbst, ab dem Verzeichnis','Nur vom DNS selbst, keinem Dienst'],fwd:['Der Anbieter, jeden einzelnen Namen','Der Anbieter. Du musst ihm glauben.','Von einem Dienst und seiner Erreichbarkeit']};
+  let mode='rec',step=0,timer=0,auto=true,visible=false,paths=[],dot=null,anim=0;
+
+  function rel(el){const a=stage.getBoundingClientRect(),b=el.getBoundingClientRect();return {x:b.left-a.left,y:b.top-a.top,w:b.width,h:b.height};}
+  function draw(){
+    const r=stage.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);svg.innerHTML='';paths=[];
+    const m=rel(me),one=getComputedStyle(stage).gridTemplateColumns.split(' ').length<2;
+    const targets=sts.filter(s=>getComputedStyle(s).display!=='none');
+    targets.forEach(s=>{
+      const t=rel(s);let d;
+      if(one){const x=Math.min(m.x+24,t.x+24);d=`M${x} ${m.y+m.h}L${x} ${t.y}`;}
+      else{const x1=m.x+m.w,y1=m.y+m.h/2,x2=t.x,y2=t.y+t.h/2,c=(x2-x1)*.55;d=`M${x1} ${y1}C${x1+c} ${y1} ${x2-c} ${y2} ${x2} ${y2}`;}
+      const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','rgba(160,220,195,.16)');p.setAttribute('stroke-width','1.5');p.setAttribute('stroke-dasharray','4 6');p.dataset.s=s.dataset.s;svg.appendChild(p);paths.push(p);
+    });
+    dot=document.createElementNS(NS,'circle');dot.setAttribute('r','6');dot.setAttribute('opacity','0');svg.appendChild(dot);
+    paint(false);
+  }
+  function paint(run){
+    const list=STEPS[mode],cur=list[step];
+    root.classList.toggle('rk-fwdmode',mode==='fwd');
+    num.textContent=step+1;cap.textContent=cur.t;
+    [...dotsEl.children].forEach((b,i)=>{if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+    sts.forEach(s=>{const k=s.dataset.s==='p'?'p':+s.dataset.s;const c=cur.s;
+      if(mode==='rec'){
+        s.classList.toggle('rk-act',k===c);s.classList.toggle('rk-show',c>0&&k<=c);
+        s.classList.toggle('rk-done',c>0&&(k<c||c>=4||(k===3&&c===3)));s.classList.toggle('rk-dim',c>0&&c<4&&k>c);
+      }else{s.classList.toggle('rk-act',k===c);s.classList.remove('rk-show','rk-done','rk-dim');}
+    });
+    ck[0].classList.toggle('rk-on',(mode==='rec'&&cur.s>=3)||(mode==='fwd'&&step>=1));
+    ck[1].classList.toggle('rk-on',mode==='rec'&&cur.s>=4);
+    ck[2].classList.toggle('rk-on',(mode==='rec'&&cur.s>=4)||(mode==='fwd'&&step>=1));
+    if(mode==='fwd'){
+      const items=list.slice(1,step+1).filter(x=>x.add);
+      ledger.innerHTML=items.length?items.map(x=>`<li><em>${x.add[0]}</em><span>${x.add[1]}</span></li>`).join(''):'<li class="rk-ledger-empty">Noch nichts.</li>';
+    }
+    ['rk-s1','rk-s2','rk-s3'].forEach((id,i)=>document.getElementById(id).textContent=SUM[mode][i]);
+    paths.forEach(p=>{const on=String(cur.s)===p.dataset.s;p.setAttribute('stroke',on?(mode==='fwd'?'rgba(242,180,74,.7)':'rgba(63,214,154,.75)'):'rgba(160,220,195,.16)');p.setAttribute('stroke-dasharray',on?'none':'4 6');});
+    if(run)fly(String(cur.s));
+  }
+  function fly(s){
+    cancelAnimationFrame(anim);const p=paths.find(x=>x.dataset.s===s);if(!p||JD.reduced||!dot){if(dot)dot.setAttribute('opacity','0');return;}
+    const len=p.getTotalLength(),t0=performance.now(),dur=1700;dot.setAttribute('fill',mode==='fwd'?'#f2b44a':'#3fd69a');
+    const f=now=>{let k=(now-t0)/dur;if(k>1){dot.setAttribute('opacity','0');return;}
+      const there=k<.5,u=there?k*2:2-k*2,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;const pt=p.getPointAtLength(len*e);
+      dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.setAttribute('opacity','1');anim=requestAnimationFrame(f);};
+    anim=requestAnimationFrame(f);
+  }
+  function go(i,run){step=i;paint(run!==false);}
+  function schedule(){clearTimeout(timer);if(!auto||!visible||JD.reduced)return;timer=setTimeout(()=>{const n=STEPS[mode].length;if(step<n-1){go(step+1);schedule();}else{auto=false;}},step===0?2600:3600);}
+  function buildDots(){dotsEl.innerHTML='';STEPS[mode].forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Schritt '+(i+1));b.addEventListener('click',()=>{auto=false;clearTimeout(timer);go(i);});dotsEl.appendChild(b);});}
+  function setMode(m){mode=m;root.querySelectorAll('.rk-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));buildDots();draw();auto=true;go(0,false);schedule();}
+  root.querySelectorAll('.rk-seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+  document.getElementById('rk-play').addEventListener('click',()=>{auto=true;go(0,false);schedule();});
+  new ResizeObserver(()=>draw()).observe(stage);
+  buildDots();draw();
+  if(JD.reduced){go(STEPS.rec.length-1,false);}
+  else{go(0,false);JD.onVisible(board,()=>{if(!visible){visible=true;schedule();}},()=>{visible=false;clearTimeout(timer);},{threshold:.35});}
+})();
+</script>
+
 <!-- finale -->
 <style>
 .fn-root{position:relative;overflow-anchor:none;--fn-gut:clamp(40px,4.6vw,72px);--fn-dim:#738d84}
@@ -3638,7 +3886,7 @@ window.JD=(()=>{
     <canvas class="fn-canvas" id="fn-canvas" aria-hidden="true"></canvas>
     <div class="jd-wrap fn-fcopy">
       <h2 class="fn-fh" id="fn-h-final">Hol dir dein Netz <span class="jd-grad">zurück.</span></h2>
-      <p class="fn-flead">Frei, selbst gehostet, Open Source. Keine Cloud-Konten, kein Tracking, keine Telemetrie. Deine Daten bleiben auf deiner Maschine.</p>
+      <p class="fn-flead">Selbst gehostet und Open Source. Keine Cloud-Konten, kein Tracking, keine Telemetrie. Deine Daten bleiben auf deiner Maschine.</p>
       <p class="fn-sr">Im Hintergrund setzt sich das JustDNS-Zeichen, ein Ring mit Punkt, aus vielen Lichtpunkten zusammen.</p>
       <div class="fn-acts">
         <a class="jd-btn primary" href="https://github.com/bonderaustriaAT/JustDNS">Auf GitHub</a>
@@ -3651,7 +3899,7 @@ window.JD=(()=>{
     <div class="jd-wrap fn-fgrid">
       <div>
         <a class="fn-brand" href="#top" aria-label="JustDNS, nach oben"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0e1a1a" stroke="rgba(160,220,195,.25)" stroke-width="8"/><circle cx="256" cy="256" r="150" fill="none" stroke="#3fd69a" stroke-width="40"/><circle cx="256" cy="256" r="54" fill="#3fd69a"/></svg>JustDNS</a>
-        <p class="fn-fline">Freier, selbst gehosteter DNS-Filter aus Österreich. Open Source unter <a href="https://github.com/bonderaustriaAT/JustDNS/blob/main/LICENSE">AGPL-3.0-or-later</a>.</p>
+        <p class="fn-fline">Selbst gehosteter DNS-Filter aus Österreich. Open Source unter <a href="https://github.com/bonderaustriaAT/JustDNS/blob/main/LICENSE">AGPL-3.0-or-later</a>.</p>
       </div>
       <nav aria-label="Projekt-Links">
         <ul class="fn-flinks">
