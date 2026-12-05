@@ -3276,6 +3276,135 @@ window.JD=(()=>{
 })();
 </script>
 
+<!-- zuhause -->
+<style>
+.zh-root{padding:clamp(96px,11vw,160px) 0;position:relative}
+.zh-top{text-align:center}
+.zh-top .jd-lead{margin:0 auto}
+.zh-root code{font:500 .92em/1.4 var(--f-mono);color:var(--text)}
+.zh-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(63,214,154,.45);color:var(--signal);border-radius:999px;padding:8px 14px;font:600 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.zh-pill i{width:7px;height:7px;border-radius:50%;background:var(--signal)}
+.zh-board{margin-top:clamp(34px,4vw,48px);border:1px solid var(--line);border-radius:var(--r-l);background:linear-gradient(180deg,#0b1514,#070d0e);padding:clamp(18px,3vw,40px)}
+.zh-picks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.zh-picks button{appearance:none;border:1px solid var(--line-2);background:var(--bg-2);color:var(--muted);border-radius:999px;padding:11px 16px;font:600 14.5px/1.1 var(--f-mono);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.zh-picks button small{display:block;font:500 11px/1.3 var(--f-body);letter-spacing:.02em;opacity:.8;margin-top:3px}
+.zh-picks button:hover{border-color:var(--signal);color:var(--text)}
+.zh-picks button[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:#04110c}
+.zh-root button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.zh-bar{margin:clamp(22px,3vw,30px) auto 0;max-width:760px;display:flex;align-items:center;gap:12px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);padding:12px 16px}
+.zh-dots{display:flex;gap:6px;flex:none}
+.zh-dots i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.zh-url{flex:1;min-width:0;font:500 clamp(15px,1.6vw,18px)/1.3 var(--f-mono);color:var(--text);overflow-wrap:anywhere}
+.zh-url b{font-weight:500;color:var(--signal)}
+.zh-caret{display:inline-block;width:2px;height:1.1em;background:var(--signal);vertical-align:-3px;margin-left:2px;animation:zh-blink 1s steps(1) infinite}
+@keyframes zh-blink{50%{opacity:0}}
+.zh-stage{margin-top:clamp(22px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,32px);align-items:start}
+.zh-how{display:grid;gap:12px;list-style:none;margin:0;padding:0;counter-reset:zh}
+.zh-how li{position:relative;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);padding:14px 16px 14px 54px;transition:border-color .45s,opacity .45s}
+.zh-how li::before{counter-increment:zh;content:counter(zh);position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-2);font:600 12px/24px var(--f-mono);text-align:center;color:var(--muted)}
+.zh-how li.zh-on{border-color:rgba(63,214,154,.55)}
+.zh-how li.zh-on::before{background:var(--signal);border-color:var(--signal);color:#04110c}
+.zh-how li.zh-off{opacity:.4}
+.zh-how b{display:block;font:700 16.5px/1.3 var(--f-display);letter-spacing:-.01em}
+.zh-how span{display:block;margin-top:3px;color:var(--muted);font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.zh-view{border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg-2);padding:clamp(16px,2.4vw,24px);min-height:260px}
+.zh-kicker{font:500 11.5px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.zh-view h3{margin:6px 0 14px;font:700 clamp(20px,2vw,26px)/1.15 var(--f-display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.zh-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.zh-tiles div{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 12px;font:600 14px/1.3 var(--f-body);color:var(--text);overflow-wrap:anywhere}
+.zh-tiles div i{display:block;width:26px;height:26px;border-radius:8px;margin-bottom:10px;background:var(--surface-2);border:1px solid var(--line-2)}
+.zh-tiles div em{display:block;margin-top:4px;font:500 11.5px/1.3 var(--f-mono);font-style:normal;color:var(--signal)}
+.zh-route{display:grid;gap:10px}
+.zh-hop{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
+.zh-hop:last-child{border-bottom:0}
+.zh-hop b{font:500 11px/1.6 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.zh-hop span{font:500 14.5px/1.45 var(--f-mono);color:var(--text);overflow-wrap:anywhere}
+.zh-hop span.zh-hl{color:var(--signal)}
+.zh-demo{margin:14px 0 0;font-size:13px;color:var(--dim)}
+.zh-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,44px)}
+.zh-facts div{border-top:1px solid var(--line);padding-top:14px}
+.zh-facts h3{margin:0 0 8px;font:700 clamp(19px,1.9vw,25px)/1.25 var(--f-display);letter-spacing:-.015em;color:var(--signal)}
+.zh-facts p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+@media (max-width:860px){
+  .zh-stage,.zh-facts{grid-template-columns:1fr}
+  .zh-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zh-hop{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){.zh-caret{animation:none}.zh-how li,.zh-picks button{transition:none}}
+</style>
+<section id="zuhause" class="zh-root" aria-labelledby="zh-h">
+  <div class="jd-wrap">
+    <div class="zh-top">
+      <span class="zh-pill"><i></i>Module · JustHome und JustPort</span>
+      <h2 class="jd-h2" id="zh-h">Dein Heimnetz bekommt <span class="jd-grad">Namen.</span></h2>
+      <p class="jd-lead">Schluss mit IP-Adressen und Portnummern auf Zetteln. JustDNS beantwortet eigene Namen unter <code>.justdns</code> selbst: eine Startseite für alle Dienste, kurze Adressen für jeden einzelnen. Beides sind Module, die du in den Einstellungen einschaltest.</p>
+    </div>
+
+    <div class="zh-board">
+      <div class="zh-picks" role="group" aria-label="Adresse ausprobieren">
+        <button type="button" data-k="home" aria-pressed="true">home.justdns<small>JustHome · Startseite</small></button>
+        <button type="button" data-k="web" aria-pressed="false">kino.justdns<small>JustPort · Webseite</small></button>
+        <button type="button" data-k="mc" aria-pressed="false">mc.justdns<small>JustPort · Minecraft</small></button>
+      </div>
+      <div class="zh-bar" aria-hidden="true">
+        <div class="zh-dots"><i></i><i></i><i></i></div>
+        <div class="zh-url"><span id="zh-url"></span><span class="zh-caret"></span></div>
+      </div>
+      <div class="zh-stage">
+        <ol class="zh-how" id="zh-how"></ol>
+        <div class="zh-view" id="zh-view" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="zh-facts">
+      <div>
+        <h3>JustHome</h3>
+        <p>Startseiten für dein Heimnetz, etwa <code>home.justdns</code> für die Familie und eine zweite nur für Admins. Kacheln für Nextcloud, Jellyfin, Home Assistant oder den Drucker, gestaltet direkt auf der Seite. Öffentlich im Heimnetz oder nur mit Login.</p>
+      </div>
+      <div>
+        <h3>JustPort</h3>
+        <p>Kurze Namen für einzelne Dienste. Webseiten leitet JustDNS mit <code>302</code> weiter, Minecraft Java findet den Port per SRV-Record. Kein Reverse Proxy: der Datenverkehr läuft direkt zum Dienst. Im Cluster gelten die Namen auf allen Nodes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{
+  const root=document.getElementById('zuhause'),urlEl=document.getElementById('zh-url'),how=document.getElementById('zh-how'),view=document.getElementById('zh-view');
+  const S={
+    home:{typed:'home.justdns',after:'home.justdns',
+      steps:[['Du tippst die Adresse','<code>home.justdns</code> im Browser, auf jedem Gerät im Heimnetz.'],['JustDNS antwortet selbst','Der Name zeigt auf JustDNS, kein Rewrite nötig.'],['Deine Startseite','Alle Dienste als Kacheln, mit Erreichbarkeit live.']],
+      view:'<div class="zh-kicker">JustHome · Portal „Familie“</div><h3>Willkommen zu Hause</h3><div class="zh-tiles"><div><i></i>Nextcloud<em>erreichbar</em></div><div><i></i>Jellyfin<em>erreichbar</em></div><div><i></i>Home Assistant<em>erreichbar</em></div><div><i></i>Drucker<em>erreichbar</em></div><div><i></i>NAS<em>erreichbar</em></div><div><i></i>Router<em>erreichbar</em></div></div><p class="zh-demo">Demo mit Beispielkacheln.</p>'},
+    web:{typed:'kino.justdns/web/',after:'192.168.20.40:8096/web/',
+      steps:[['Du tippst die Kurzadresse','<code>kino.justdns/</code> statt <code>192.168.20.40:8096</code>.'],['JustDNS leitet weiter','Port 80 der Node antwortet mit <code>302</code>, Pfad und Query bleiben.'],['Direkt beim Dienst','Der Browser verbindet sich selbst, JustDNS ist nur der Wegweiser.']],
+      view:'<div class="zh-kicker">JustPort · Webseite</div><h3>kino.justdns</h3><div class="zh-route"><div class="zh-hop"><b>Eingabe</b><span>kino.justdns/web/</span></div><div class="zh-hop"><b>JustDNS</b><span class="zh-hl">302 → http://192.168.20.40:8096/web/</span></div><div class="zh-hop"><b>Ziel</b><span>Jellyfin, ohne Umweg über JustDNS</span></div></div><p class="zh-demo">Demo mit Beispieladressen.</p>'},
+    mc:{typed:'mc.justdns',after:'mc.justdns',
+      steps:[['Du trägst den Server ein','<code>mc.justdns</code> in Minecraft Java, ohne Port.'],['Das Spiel fragt nach SRV','JustDNS nennt Port und Adresse in einer Antwort.'],['Verbunden','Das Spiel verbindet sich direkt mit deinem Server.']],
+      view:'<div class="zh-kicker">JustPort · Minecraft</div><h3>mc.justdns</h3><div class="zh-route"><div class="zh-hop"><b>Frage</b><span>SRV _minecraft._tcp.mc.justdns</span></div><div class="zh-hop"><b>Antwort</b><span class="zh-hl">Port 25566 · mc.justdns</span></div><div class="zh-hop"><b>Dazu</b><span>A mc.justdns → 192.168.20.30</span></div></div><p class="zh-demo">Demo mit Beispieladressen.</p>'}
+  };
+  let key='home',timers=[],played=false;
+  function clear(){timers.forEach(clearTimeout);timers=[];}
+  function mark(n){[...how.children].forEach((li,i)=>{li.classList.toggle('zh-on',i<n);li.classList.toggle('zh-off',i>=n);});}
+  function show(k,animate){
+    clear();key=k;const s=S[k];
+    root.querySelectorAll('.zh-picks button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+    how.innerHTML=s.steps.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
+    if(!animate||JD.reduced){urlEl.innerHTML=k==='web'?`<b>${s.after}</b>`:s.after;mark(3);view.innerHTML=s.view;return;}
+    urlEl.textContent='';mark(0);view.innerHTML='';
+    let i=0;
+    const type=()=>{urlEl.textContent=s.typed.slice(0,++i);
+      if(i<s.typed.length){timers.push(setTimeout(type,70));return;}
+      mark(1);
+      timers.push(setTimeout(()=>{mark(2);if(k==='web')urlEl.innerHTML=`<b>${s.after}</b>`;},700));
+      timers.push(setTimeout(()=>{mark(3);view.innerHTML=s.view;},1400));};
+    timers.push(setTimeout(type,250));
+  }
+  root.querySelectorAll('.zh-picks button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.k,true)));
+  show('home',false);
+  if(!JD.reduced)JD.onVisible(root.querySelector('.zh-board'),()=>{if(!played){played=true;show(key,true);}},()=>{},{threshold:.35});
+})();
+</script>
+
 <!-- rekursiv -->
 <style>
 .rk-root{padding:clamp(96px,11vw,160px) 0;position:relative}
