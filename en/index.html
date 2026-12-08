@@ -112,6 +112,7 @@ window.JD=(()=>{
       <li><a href="#weiche">Conditional Forwarding</a></li>
       <li><a href="#mesh">HA cluster</a></li>
       <li><a href="#tresor">Encryption</a></li>
+      <li><a href="#zuhause">Modules</a></li>
       <li><a href="#fn-install">Install</a></li>
     </ul>
     <a class="jd-btn primary jd-cta" href="https://github.com/bonderaustriaAT/JustDNS">On GitHub</a>
@@ -182,7 +183,7 @@ window.JD=(()=>{
     <div class="hx-inner">
       <div class="jd-wrap">
         <div class="hx-copy">
-          <a class="hx-pill" href="#weiche"><span class="hx-pill-tag">New in v0.53<span class="hx-sr">:</span></span>Conditional Forwarding<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="hx-pill" href="#zuhause"><span class="hx-pill-tag">New in v0.57<span class="hx-sr">:</span></span>Own zones, short names, SSH and certificates<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="hx-hgrid">
             <h1 class="hx-h hx-ha" id="hx-title">Your network<br><span class="hx-mute">never shuts up.</span></h1>
             <p class="hx-h hx-hb">Peace and<br><span class="jd-grad">quiet.</span></p>
@@ -1642,7 +1643,7 @@ window.JD=(()=>{
 <section id="weiche" class="cf-root" aria-labelledby="cf-h">
   <div class="jd-wrap">
     <header class="cf-head">
-      <p class="jd-eyebrow">New in v0.53</p>
+      <p class="jd-eyebrow">Conditional Forwarding</p>
       <h2 class="jd-h2" id="cf-h">Every query on the right <span class="jd-grad">track</span>.</h2>
       <p class="jd-lead">Device names like <code>printer.fritz.box</code> resolve, the company network and VPN just work. Conditional Forwarding sends those queries to the server that knows them. Everything else runs to your Upstreams as usual, and protection stays on.</p>
     </header>
@@ -2422,9 +2423,9 @@ window.JD=(()=>{
           <h3>Rolling update</h3>
           <p>Run from the primary node: one Follower at a time, the primary node last. It only moves on once the node it just updated is serving the new version.</p>
           <div class="cl-upbar" aria-hidden="true"><i id="cl-upbar"></i></div>
-          <div class="cl-up-s" id="cl-ups">All nodes on v0.52.1</div>
+          <div class="cl-up-s" id="cl-ups">All nodes on v0.57.4</div>
           <div class="cl-btns">
-            <button class="jd-btn primary" type="button" id="cl-run">Whole cluster to v0.53.0</button>
+            <button class="jd-btn primary" type="button" id="cl-run">Whole cluster to v0.57.5</button>
             <button class="jd-btn ghost" type="button" id="cl-reset">Reset</button>
           </div>
         </div>
@@ -2461,7 +2462,7 @@ window.JD=(()=>{
   if(!root)return;
   const RM=(window.JD&&JD.reduced)||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
-  const OLD='v0.52.1',NEW='v0.53.0';
+  const OLD='v0.57.4',NEW='v0.57.5';
 
   // Build node cards
   const grid=$('.cl-grid');
@@ -3321,10 +3322,11 @@ window.JD=(()=>{
 .zh-hop span{font:500 14.5px/1.45 var(--f-mono);color:var(--text);overflow-wrap:anywhere}
 .zh-hop span.zh-hl{color:var(--signal)}
 .zh-demo{margin:14px 0 0;font-size:13px;color:var(--dim)}
-.zh-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,44px)}
+.zh-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,44px)}
 .zh-facts div{border-top:1px solid var(--line);padding-top:14px}
 .zh-facts h3{margin:0 0 8px;font:700 clamp(19px,1.9vw,25px)/1.25 var(--f-display);letter-spacing:-.015em;color:var(--signal)}
 .zh-facts p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+@media (max-width:1100px){.zh-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   .zh-stage,.zh-facts{grid-template-columns:1fr}
   .zh-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -3335,9 +3337,9 @@ window.JD=(()=>{
 <section id="zuhause" class="zh-root" aria-labelledby="zh-h">
   <div class="jd-wrap">
     <div class="zh-top">
-      <span class="zh-pill"><i></i>Modules · JustHome and JustPort</span>
+      <span class="zh-pill"><i></i>Modules · for your home network</span>
       <h2 class="jd-h2" id="zh-h">Your home network gets <span class="jd-grad">names.</span></h2>
-      <p class="jd-lead">No more IP addresses and port numbers on sticky notes. JustDNS answers its own names under <code>.justdns</code>: one start page for all services, short addresses for each of them. Both are modules you switch on in the settings.</p>
+      <p class="jd-lead">No more IP addresses and port numbers on sticky notes. JustDNS answers its own names under <code>.justdns</code>: one start page for all services, short addresses for each of them, plus your own zones, SSH in the browser and real certificates. All modules: each starts off and is switched on in the Modules tab.</p>
     </div>
 
     <div class="zh-board">
@@ -3345,6 +3347,7 @@ window.JD=(()=>{
         <button type="button" data-k="home" aria-pressed="true">home.justdns<small>JustHome · start page</small></button>
         <button type="button" data-k="web" aria-pressed="false">kino.justdns<small>JustPort · web page</small></button>
         <button type="button" data-k="mc" aria-pressed="false">mc.justdns<small>JustPort · Minecraft</small></button>
+        <button type="button" data-k="zone" aria-pressed="false">nas.home.arpa<small>JustZone · own zone</small></button>
       </div>
       <div class="zh-bar" aria-hidden="true">
         <div class="zh-dots"><i></i><i></i><i></i></div>
@@ -3363,7 +3366,23 @@ window.JD=(()=>{
       </div>
       <div>
         <h3>JustPort</h3>
-        <p>Short names for single services. JustDNS redirects web pages with <code>302</code>, Minecraft Java finds the port by SRV record. No reverse proxy: the traffic goes straight to the service. In a cluster the names apply on every node.</p>
+        <p>Short names for single services. JustDNS redirects web pages with <code>302</code> or serves them as a reverse proxy with HTTPS, on <code>name.justdns</code> with its own JustDNS CA or on your domain, with login and access list. Minecraft Java finds the port by SRV record.</p>
+      </div>
+      <div>
+        <h3>JustZone</h3>
+        <p>Your own zones like <code>home.arpa</code> with wildcards, CNAME and a TTL per entry. Single names can be passed on, the zone answers the rest itself. The same on every node in a cluster.</p>
+      </div>
+      <div>
+        <h3>JustConnect</h3>
+        <p>SSH to devices in your home network right in the browser, only with JustDNS accounts. Rights per folder, keys and passwords stored encrypted, host key checks, a second factor if you want one.</p>
+      </div>
+      <div>
+        <h3>JustACME</h3>
+        <p>Real certificates from Let's Encrypt or ZeroSSL via DNS-01, wildcards included, through Cloudflare, deSEC, Hetzner or RFC 2136. Renews itself 30 days before expiry, usable for JustPort, JustZone and the dashboard.</p>
+      </div>
+      <div>
+        <h3>All optional</h3>
+        <p>Every module starts off. One switch in the Modules tab and it is there. Nothing to do on update, the settings are part of the backup.</p>
       </div>
     </div>
   </div>
@@ -3380,7 +3399,10 @@ window.JD=(()=>{
       view:'<div class="zh-kicker">JustPort · web page</div><h3>kino.justdns</h3><div class="zh-route"><div class="zh-hop"><b>Input</b><span>kino.justdns/web/</span></div><div class="zh-hop"><b>JustDNS</b><span class="zh-hl">302 → http://192.168.20.40:8096/web/</span></div><div class="zh-hop"><b>Target</b><span>Jellyfin, no detour through JustDNS</span></div></div><p class="zh-demo">Demo with sample addresses.</p>'},
     mc:{typed:'mc.justdns',after:'mc.justdns',
       steps:[['You add the server','<code>mc.justdns</code> in Minecraft Java, without a port.'],['The game asks for SRV','JustDNS names port and address in one answer.'],['Connected','The game connects straight to your server.']],
-      view:'<div class="zh-kicker">JustPort · Minecraft</div><h3>mc.justdns</h3><div class="zh-route"><div class="zh-hop"><b>Question</b><span>SRV _minecraft._tcp.mc.justdns</span></div><div class="zh-hop"><b>Answer</b><span class="zh-hl">Port 25566 · mc.justdns</span></div><div class="zh-hop"><b>Plus</b><span>A mc.justdns → 192.168.20.30</span></div></div><p class="zh-demo">Demo with sample addresses.</p>'}
+      view:'<div class="zh-kicker">JustPort · Minecraft</div><h3>mc.justdns</h3><div class="zh-route"><div class="zh-hop"><b>Question</b><span>SRV _minecraft._tcp.mc.justdns</span></div><div class="zh-hop"><b>Answer</b><span class="zh-hl">Port 25566 · mc.justdns</span></div><div class="zh-hop"><b>Plus</b><span>A mc.justdns → 192.168.20.30</span></div></div><p class="zh-demo">Demo with sample addresses.</p>'},
+    zone:{typed:'nas.home.arpa',after:'nas.home.arpa',
+      steps:[['You type the name','<code>nas.home.arpa</code>, a name from your own zone.'],['JustDNS knows the zone','Entry found, a wildcard catches every other name.'],['Answer from the home network','No upstream, no rewrite per name.']],
+      view:'<div class="zh-kicker">JustZone · zone home.arpa</div><h3>home.arpa</h3><div class="zh-route"><div class="zh-hop"><b>nas</b><span class="zh-hl">A 192.168.20.10 · TTL 300</span></div><div class="zh-hop"><b>*</b><span>A 192.168.20.5 · reverse proxy</span></div><div class="zh-hop"><b>cloud</b><span>CNAME my.dyndns.org</span></div></div><p class="zh-demo">Demo with sample addresses.</p>'}
   };
   let key='home',timers=[],played=false;
   function clear(){timers.forEach(clearTimeout);timers=[];}
@@ -3409,8 +3431,8 @@ window.JD=(()=>{
 <style>
 .rk-root{padding:clamp(96px,11vw,160px) 0;position:relative}
 .rk-top{text-align:center}
-.rk-pill{display:inline-flex;align-items:center;gap:8px;border:1px dashed rgba(242,180,74,.55);color:var(--amber);border-radius:999px;padding:8px 14px;font:600 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
-.rk-pill i{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.rk-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(63,214,154,.45);color:var(--signal);border-radius:999px;padding:8px 14px;font:600 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.rk-pill i{width:7px;height:7px;border-radius:50%;background:var(--signal)}
 .rk-top .jd-lead{margin:0 auto}
 .rk-seg{display:inline-flex;margin:34px auto 0;padding:5px;border:1px solid var(--line-2);border-radius:999px;background:var(--bg-2)}
 .rk-seg button{appearance:none;border:0;background:none;color:var(--muted);font:600 15px/1.1 var(--f-body);padding:12px 20px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
@@ -3494,12 +3516,12 @@ window.JD=(()=>{
 <section id="rekursiv" class="rk-root" aria-labelledby="rk-h">
   <div class="jd-wrap">
     <div class="rk-top">
-      <span class="rk-pill"><i></i>Planned · Recursive resolver module</span>
+      <span class="rk-pill"><i></i>New in v0.57 · Recursive resolution</span>
       <h2 class="jd-h2" id="rk-h">Ask the source. <span class="jd-grad">Not the middleman.</span></h2>
-      <p class="jd-lead">Every website has an address that has to be looked up first. Today a provider does that for you and sees everything along the way. With the planned module, JustDNS looks it up itself, step by step, and everyone involved learns only a small piece.</p>
+      <p class="jd-lead">Every website has an address that has to be looked up first. Today a provider does that for you and sees everything along the way. With recursive resolution, JustDNS looks it up itself, step by step, and everyone involved learns only a small piece.</p>
       <div class="rk-seg" role="group" aria-label="How JustDNS looks things up">
         <button type="button" data-m="fwd" aria-pressed="false">Today<small>through a provider</small></button>
-        <button type="button" data-m="rec" aria-pressed="true">Planned<small>JustDNS looks it up itself</small></button>
+        <button type="button" data-m="rec" aria-pressed="true">Recursive<small>JustDNS looks it up itself</small></button>
       </div>
     </div>
 
@@ -3559,7 +3581,7 @@ window.JD=(()=>{
       <div><b>Who checks the answer is genuine</b><span id="rk-s2"></span></div>
       <div><b>What you depend on</b><span id="rk-s3"></span></div>
     </div>
-    <p class="rk-note">Planned and not available yet. Like every other module it will be optional: switch it on, done. If you prefer a provider, profiles, DoT and Conditional Forwarding stay exactly as they are.</p>
+    <p class="rk-note">One switch in the upstream settings, off by default. JustDNS checks DNSSEC itself, and local names never go to the root servers. If you prefer a provider, profiles, DoT and Conditional Forwarding stay exactly as they are.</p>
   </div>
 </section>
 <script>
@@ -3973,7 +3995,7 @@ window.JD=(()=>{
         <h2 class="jd-h2" id="fn-h-inst">Up and running in <span class="jd-grad">three commands.</span></h2>
         <p class="jd-lead">A resolver with a web interface, plus a small updater. Both images come ready-made from the GitHub Container Registry, mirrored on Docker Hub. Then the setup wizard takes over.</p>
         <ul class="fn-where" aria-label="Where to get it">
-          <li>Docker Compose</li><li>Unraid Community Apps</li><li>GitHub Container Registry</li><li>Docker Hub</li>
+          <li>Docker Compose</li><li>Raspberry Pi (64-bit)</li><li>Unraid Community Apps</li><li>GitHub Container Registry</li><li>Docker Hub</li>
         </ul>
         <p class="fn-req">For Compose you need Docker Engine with the Compose plugin; check with <code>docker compose version</code>.</p>
       </div>
@@ -4041,7 +4063,7 @@ window.JD=(()=>{
       </nav>
       <div class="fn-fbase">
         <a href="https://www.justdns.justfuture.at">www.justdns.justfuture.at</a>
-        <span>v0.53.0, Stable</span>
+        <span>v0.57.5, Stable</span>
       </div>
     </div>
   </footer>
