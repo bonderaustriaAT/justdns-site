@@ -3839,7 +3839,7 @@ window.JD=(()=>{
         <h2 class="jd-h2" id="fn-h-inst">Up and running in <span class="jd-grad">three commands.</span></h2>
         <p class="jd-lead">A resolver with a web interface, plus a small updater. Both images come ready-made from the GitHub Container Registry, mirrored on Docker Hub. Then the setup wizard takes over.</p>
         <ul class="fn-where" aria-label="Where to get it">
-          <li>Docker Compose</li><li>Raspberry Pi (64-bit)</li><li>Unraid Community Apps</li><li>GitHub Container Registry</li><li>Docker Hub</li>
+          <li>Docker Compose</li><li>Raspberry Pi (64-bit)</li><li>Unraid Community Apps</li><li>LXC without Docker</li><li>GitHub Container Registry</li><li>Docker Hub</li>
         </ul>
         <p class="fn-req">For Compose you need Docker Engine with the Compose plugin; check with <code>docker compose version</code>.</p>
       </div>
@@ -3848,6 +3848,7 @@ window.JD=(()=>{
         <div class="fn-tabs" role="tablist" aria-label="Platform">
           <button type="button" class="fn-tab" role="tab" id="fn-t-compose" aria-selected="true" aria-controls="fn-tp-compose">Docker Compose</button>
           <button type="button" class="fn-tab" role="tab" id="fn-t-unraid" aria-selected="false" aria-controls="fn-tp-unraid" tabindex="-1">Unraid</button>
+          <button type="button" class="fn-tab" role="tab" id="fn-t-lxc" aria-selected="false" aria-controls="fn-tp-lxc" tabindex="-1">LXC without Docker</button>
         </div>
         <div class="fn-term" id="fn-term">
           <div class="fn-tbar">
@@ -3869,6 +3870,17 @@ window.JD=(()=>{
                 <li><div><b>Open the web interface</b><span>Open <em>WebUI</em> from the container menu. The wizard walks you through account, resolvers and log retention.</span></div></li>
               </ol>
               <p>No terminal needed, it all happens in the Unraid interface.</p>
+            </div>
+          </div>
+          <div class="fn-tpanel" role="tabpanel" id="fn-tp-lxc" aria-labelledby="fn-t-lxc" hidden>
+            <div class="fn-unraid">
+              <ol>
+                <li><div><b>Create a Debian container</b><span>An unprivileged LXC, Debian 13 or newer, with its own IP. <em>nesting</em> is not needed.</span></div></li>
+                <li><div><b>Fetch the release archive</b><span>Download the archive for your architecture and the <em>SHA256SUMS</em> file, then check the checksum.</span></div></li>
+                <li><div><b>Run install.sh</b><span>Unpack and run <em>./install.sh</em>. It sets up the systemd service and prints the address at the end.</span></div></li>
+                <li><div><b>Open the interface</b><span>Go to <em>https://&lt;IP&gt;:9443</em>. The wizard walks you through account, resolver and retention.</span></div></li>
+              </ol>
+              <p>No Docker, just a plain systemd service, with a smaller memory footprint. Updates still run from the interface with one click, falling back to the previous version if needed. Step by step in the guide <em>JustDNS in an LXC without Docker</em>.</p>
             </div>
           </div>
         </div>
@@ -4047,19 +4059,21 @@ window.JD=(()=>{
   const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!document.getElementById('fn-tp-compose').hidden){typeIt();}}},{threshold:.45});
   io.observe(term);
 
-  const tabs=[document.getElementById('fn-t-compose'),document.getElementById('fn-t-unraid')];
+  const tabs=[...document.querySelectorAll('.fn-tab')];
+  const TMETA=[['~/justdns','Only the three commands are copied, without prompt or comments.'],['Unraid, Community Apps','Unraid: the Community Apps route, no commands.'],['Debian LXC, no Docker','Native install, Beta. The commands are in the guide.']];
   const copyBtn=document.getElementById('fn-copy'),ttl=document.getElementById('fn-ttl'),note=document.getElementById('fn-copy-st');
   const selectTab=(k,focus)=>{
     tabs.forEach((t,j)=>{const on=j===k;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
-    copyBtn.hidden=k!==0;ttl.textContent=k===0?'~/justdns':'Unraid, Community Apps';
-    note.textContent=k===0?'Only the three commands are copied, without prompt or comments.':'Unraid: the Community Apps route, no commands.';
+    copyBtn.hidden=k!==0;ttl.textContent=TMETA[k][0];
+    note.textContent=TMETA[k][1];
     if(focus)tabs[k].focus();
     if(k===0){const r=term.getBoundingClientRect();if(r.top<innerHeight*.8&&r.bottom>0)typeIt();}
   };
   tabs.forEach((t,k)=>{
     t.addEventListener('click',()=>selectTab(k));
     t.addEventListener('keydown',e=>{
-      let n=-1;if(e.key==='ArrowRight'||e.key==='ArrowLeft')n=1-k;else if(e.key==='Home')n=0;else if(e.key==='End')n=1;
+      let n=-1;const L=tabs.length;
+      if(e.key==='ArrowRight')n=(k+1)%L;else if(e.key==='ArrowLeft')n=(k-1+L)%L;else if(e.key==='Home')n=0;else if(e.key==='End')n=L-1;
       if(n>=0){e.preventDefault();selectTab(n,true);}
     });
   });
