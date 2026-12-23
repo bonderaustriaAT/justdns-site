@@ -110,9 +110,8 @@ window.JD=(()=>{
       <li><a href="#durchleuchten">Privacy</a></li>
       <li><a href="#ausprobieren">Try it</a></li>
       <li><a href="#weiche">Conditional Forwarding</a></li>
-      <li><a href="#mesh">HA cluster</a></li>
+      <li><a href="#cluster">HA cluster</a></li>
       <li><a href="#tresor">Encryption</a></li>
-      <li><a href="#zuhause">Modules</a></li>
       <li><a href="#fn-install">Install</a></li>
     </ul>
     <a class="jd-btn primary jd-cta" href="https://github.com/bonderaustriaAT/JustDNS">On GitHub</a>
@@ -183,7 +182,7 @@ window.JD=(()=>{
     <div class="hx-inner">
       <div class="jd-wrap">
         <div class="hx-copy">
-          <a class="hx-pill" href="#zuhause"><span class="hx-pill-tag">New in v0.57<span class="hx-sr">:</span></span>Own zones, short names, SSH and certificates<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="hx-pill" href="#zuhause"><span class="hx-pill-tag">Modules<span class="hx-sr">:</span></span>Own zones, short names, SSH and certificates<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="hx-hgrid">
             <h1 class="hx-h hx-ha" id="hx-title">Your network<br><span class="hx-mute">never shuts up.</span></h1>
             <p class="hx-h hx-hb">Peace and<br><span class="jd-grad">quiet.</span></p>
@@ -1984,177 +1983,6 @@ window.JD=(()=>{
 })();
 </script>
 
-<!-- mesh -->
-<style>
-.ha-root{position:relative;height:340svh;background:radial-gradient(120% 70% at 50% 0%,#0b1615 0%,var(--bg) 60%)}
-.ha-stage{position:sticky;top:64px;height:calc(100svh - 64px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
-.ha-head{padding-top:clamp(20px,5vh,56px);text-align:center}
-.ha-head .jd-eyebrow{margin-bottom:14px}
-.ha-lines{position:relative;height:clamp(110px,17vh,190px);max-width:1100px;margin:0 auto}
-.ha-line{position:absolute;inset:0;margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(34px,5.6vw,84px);line-height:.98;letter-spacing:-.035em;text-wrap:balance;opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.ha-line.ha-on{opacity:1;transform:none}
-.ha-line em{font-style:normal;color:var(--signal)}
-.ha-line .ha-red{color:var(--red)}
-.ha-svgwrap{position:relative;min-height:0}
-.ha-svg{position:absolute;inset:0;width:100%;height:100%}
-.ha-foot{display:flex;justify-content:center;gap:clamp(16px,4vw,56px);flex-wrap:wrap;padding:0 16px clamp(18px,4vh,40px)}
-.ha-stat{text-align:center;min-width:140px}
-.ha-stat b{display:block;font:700 clamp(30px,3.6vw,52px)/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.ha-stat span{font:500 12px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.ha-stat.ha-ok b{color:var(--signal)}
-.ha-steps{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:2}
-.ha-steps i{width:6px;height:22px;border-radius:3px;background:var(--line-2);transition:background .4s}
-.ha-steps i.ha-on{background:var(--signal)}
-.ha-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:640px){.ha-steps{display:none}.ha-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ha-stat{min-width:0}.ha-stat b{font-size:28px}.ha-stat span{font-size:11px;letter-spacing:.04em}}
-@media (prefers-reduced-motion:reduce){
-  .ha-root{height:auto}
-  .ha-stage{position:relative;top:0;height:auto;min-height:640px}
-  .ha-lines{height:auto}
-  .ha-line{position:relative;opacity:1;transform:none;font-size:clamp(28px,4vw,52px);margin-bottom:12px}
-  .ha-svgwrap{height:420px}
-}
-</style>
-<section id="mesh" class="ha-root" aria-labelledby="ha-title">
-  <div class="ha-stage">
-    <div class="ha-head jd-wrap">
-      <p class="jd-eyebrow" id="ha-title">Active-active mesh</p>
-      <div class="ha-lines">
-        <p class="ha-line ha-on" data-i="0">Most networks hang on <span class="ha-red">one</span> DNS server.</p>
-        <p class="ha-line" data-i="1">JustDNS: up to four nodes. <em>All active. All at once.</em></p>
-        <p class="ha-line" data-i="2">Your router simply lists <em>every address.</em></p>
-        <p class="ha-line" data-i="3">One node goes down. <em>Your router? Nothing to do.</em></p>
-      </div>
-    </div>
-    <div class="ha-svgwrap"><svg class="ha-svg" id="ha-svg" aria-hidden="true"></svg>
-      <div class="ha-steps" aria-hidden="true"><i class="ha-on"></i><i></i><i></i><i></i></div>
-    </div>
-    <div class="ha-foot">
-      <div class="ha-stat ha-ok"><b id="ha-avail">100%</b><span>DNS availability</span></div>
-      <div class="ha-stat"><b id="ha-active">1</b><span>Nodes answering</span></div>
-      <div class="ha-stat"><b id="ha-router">0</b><span>Router changes</span></div>
-    </div>
-    <p class="ha-sr">JustDNS runs as an active-active mesh with up to four nodes. Every node answers queries at the same time, and the router lists all of their addresses. If one node goes down, devices simply keep using the other addresses, and nothing has to change on the router.</p>
-  </div>
-</section>
-<script>
-(()=>{
-  const root=document.getElementById('mesh'),svg=document.getElementById('ha-svg'),wrap=svg.parentNode;
-  const lines=[...root.querySelectorAll('.ha-line')],steps=[...root.querySelectorAll('.ha-steps i')];
-  const elAvail=document.getElementById('ha-avail'),elActive=document.getElementById('ha-active');
-  const NS='http://www.w3.org/2000/svg';
-  const IPS=['192.168.20.53','192.168.20.54','192.168.20.55','192.168.20.56'];
-  let phase=0,W=0,H=0,geo=null,dots=[],running=false,last=0,spawnAcc=0;
-  const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
-  function layout(){
-    W=wrap.clientWidth;H=wrap.clientHeight;if(W<10||H<10)return;
-    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';
-    const mobile=W<640;
-    const rw=mobile?W-32:Math.min(W-80,640),rh=mobile?92:84;
-    const rx=(W-rw)/2,ry=mobile?6:Math.max(18,H*.05);
-    const nodes=[];
-    const span=mobile?W-16:Math.min(W-80,1040),gx=span/4;
-    const y=mobile?Math.min(H-110,ry+rh+Math.max(90,H*.34)):Math.min(H-90,ry+rh+Math.max(110,H*.42));
-    for(let i=0;i<4;i++)nodes.push({x:(W-span)/2+gx*i+gx/2,y,w:gx-8});
-    const g=mk('g',{});
-    // mesh
-    const mesh=mk('g',{},g);
-    for(let a=0;a<4;a++)for(let b=a+1;b<4;b++){
-            const A=nodes[a],B=nodes[b],my=Math.max(A.y,B.y)+56+(b-a)*16;
-      const off=mobile?66:90;const d=`M${A.x} ${A.y+off}Q${(A.x+B.x)/2} ${my+40} ${B.x} ${B.y+off}`;
-      mk('path',{d,fill:'none',stroke:'rgba(108,182,255,.22)','stroke-width':1.2,'stroke-dasharray':'3 5','data-a':a,'data-b':b,class:'ha-mesh'},mesh);
-    }
-    // router
-    const rg=mk('g',{class:'ha-routerg'},g);
-    mk('rect',{x:rx,y:ry,width:rw,height:rh,rx:14,fill:'#0e1a1a',stroke:'rgba(160,220,195,.22)'},rg);
-    const t=mk('text',{x:rx+16,y:ry+24,fill:'#93aba2','font-family':'IBM Plex Mono','font-size':11.5,'letter-spacing':'1.4'},rg);t.textContent='ROUTER · DHCP · DNS SERVERS';
-    const ipEls=[];
-    IPS.forEach((ip,i)=>{
-      const cols=mobile?2:4,cx=rx+16+(i%cols)*((rw-32)/cols),cy=ry+(mobile?48+Math.floor(i/cols)*22:56);
-      const e=mk('text',{x:cx,y:cy,fill:'#e8f1ec','font-family':'IBM Plex Mono','font-size':mobile?11.5:12.5},rg);
-      e.textContent=ip;ipEls.push(e);
-    });
-    // node links + nodes
-    const links=[],ng=[];
-    nodes.forEach((n,i)=>{
-      const d=`M${W/2} ${ry+rh}C${W/2} ${ry+rh+40} ${n.x} ${n.y-80} ${n.x} ${n.y-34}`;
-      links.push(mk('path',{d,fill:'none',stroke:'rgba(63,214,154,.28)','stroke-width':1.4},g));
-    });
-    nodes.forEach((n,i)=>{
-      const q=mk('g',{transform:`translate(${n.x} ${n.y})`},g);
-      const r=mobile?20:34;
-      const ring=mk('circle',{r,fill:'#0a1213',stroke:'#3fd69a','stroke-width':mobile?4.5:7},q);
-      const core=mk('circle',{r:r*.36,fill:'#3fd69a'},q);
-      const pulse=mk('circle',{r,fill:'none',stroke:'#3fd69a','stroke-width':1.5,opacity:0},q);
-      const lab=mk('text',{y:r+22,'text-anchor':'middle',fill:'#e8f1ec','font-family':'Bricolage Grotesque','font-weight':700,'font-size':mobile?13:16},q);lab.textContent='Node '+(i+1);
-      const st=mk('text',{y:r+(mobile?36:40),'text-anchor':'middle',fill:'#93aba2','font-family':'IBM Plex Mono','font-size':mobile?11:11.5},q);st.textContent=IPS[i];
-      ng.push({q,ring,core,pulse,lab,st,r});
-    });
-    const dotg=mk('g',{},g);
-    geo={nodes,links,ng,ipEls,dotg,mesh,rg,mobile};dots=[];
-    apply(true);
-  }
-  function nodeOn(i){if(phase===0)return i===0;if(phase===3)return i!==1;return true;}
-  function apply(){
-    if(!geo)return;
-    lines.forEach((l,i)=>l.classList.toggle('ha-on',i===phase));
-    steps.forEach((s,i)=>s.classList.toggle('ha-on',i<=phase));
-    const {ng,links,ipEls,rg,mesh}=geo;
-    rg.style.opacity=phase>=2?1:.18;rg.style.transition='opacity .6s';
-    mesh.style.opacity=phase>=1?1:0;mesh.style.transition='opacity .6s';
-    ng.forEach((n,i)=>{
-      const on=nodeOn(i),exists=phase>0||i===0;
-      n.q.style.transition='opacity .6s';n.q.style.opacity=exists?1:.08;
-      const down=phase===3&&i===1;
-      n.ring.setAttribute('stroke',down?'#ff6b5e':'#3fd69a');n.ring.setAttribute('stroke-opacity',down?.5:1);
-      n.core.setAttribute('fill',down?'#3a2321':'#3fd69a');
-      n.st.textContent=down?'down':IPS[i];n.st.setAttribute('fill',down?'#ff6b5e':'#93aba2');
-      links[i].style.transition='opacity .6s';links[i].style.opacity=exists?(on?1:.15):0;
-      links[i].setAttribute('stroke',down?'rgba(255,107,94,.35)':'rgba(63,214,154,.28)');
-      links[i].setAttribute('stroke-dasharray',down?'4 6':'none');
-      ipEls[i].setAttribute('fill',phase===3&&i===1?'#5f7a71':'#e8f1ec');
-    });
-    elActive.textContent=[0,1,2,3].filter(nodeOn).length;
-    elAvail.textContent='100%';
-  }
-  function spawn(){
-    const alive=[0,1,2,3].filter(nodeOn);if(!alive.length)return;
-    const i=alive[Math.floor(Math.random()*alive.length)];
-    const p=geo.links[i],len=p.getTotalLength();
-    const c=mk('circle',{r:3,fill:'#3fd69a'},geo.dotg);
-    dots.push({c,p,len,t:0,i,v:.55+Math.random()*.35});
-  }
-  function tick(ts){
-    if(!running)return;
-    const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
-    if(geo){
-      spawnAcc+=dt*(phase===0?5:12);
-      while(spawnAcc>1){spawnAcc--;spawn();}
-      for(let k=dots.length-1;k>=0;k--){
-        const d=dots[k];d.t+=dt*d.v;
-        if(d.t>=1){
-          const n=geo.ng[d.i];n.pulse.setAttribute('opacity',.8);n.pulse.setAttribute('r',n.r);n.pulse._t=0;
-          d.c.remove();dots.splice(k,1);continue;
-        }
-        const pt=d.p.getPointAtLength(d.len*d.t);d.c.setAttribute('cx',pt.x);d.c.setAttribute('cy',pt.y);
-      }
-      geo.ng.forEach(n=>{if(n.pulse._t!==undefined){n.pulse._t+=dt;const a=Math.max(0,.8-n.pulse._t*1.6);n.pulse.setAttribute('opacity',a);n.pulse.setAttribute('r',n.r+n.pulse._t*30);}});
-    }
-    requestAnimationFrame(tick);
-  }
-  function setPhase(p){if(p!==phase){phase=p;apply();}}
-  if(JD.reduced){
-    lines.forEach(l=>l.classList.add('ha-on'));phase=3;
-    new ResizeObserver(layout).observe(wrap);
-    return;
-  }
-  new ResizeObserver(()=>layout()).observe(wrap);
-  JD.onScroll(()=>{const pr=JD.progress(root);setPhase(pr<.18?0:pr<.45?1:pr<.7?2:3);});
-  JD.onVisible(root,()=>{if(!running){running=true;last=0;requestAnimationFrame(tick);}},()=>{running=false;dots.forEach(d=>d.c.remove());dots=[];});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)running=false;else if(root.getBoundingClientRect().bottom>0&&root.getBoundingClientRect().top<innerHeight&&!running){running=true;last=0;requestAnimationFrame(tick);}});
-})();
-</script>
-
 <!-- cluster -->
 <style>
 .cl-root{position:relative;padding:180px 0 170px;background:radial-gradient(1200px 600px at 70% 10%,rgba(63,214,154,.06),transparent 60%),var(--bg);overflow:hidden}
@@ -2361,11 +2189,11 @@ window.JD=(()=>{
   <div class="jd-wrap">
     <div class="cl-head">
       <div>
-        <p class="jd-eyebrow">Active-active mesh · up to four nodes</p>
+        <p class="jd-eyebrow">Active-active mesh · up to eight nodes</p>
         <h2 class="jd-h2" id="cl-title">Pull the plug. Your network <span class="jd-grad">won’t notice.</span></h2>
       </div>
       <div>
-        <p class="jd-lead">A single DNS server is a single point of failure: when it reboots or dies, name resolution stops for the whole network. If you want, JustDNS runs as an active-active mesh of up to four nodes that stay in sync and all answer queries at the same time. No node sits on the bench. You simply enter several DNS addresses in your router, one per node, and when one goes down there is nothing to switch.</p>
+        <p class="jd-lead">A single DNS server is a single point of failure: when it reboots or dies, name resolution stops for the whole network. If you want, JustDNS runs as an active-active mesh of up to eight nodes that stay in sync and all answer queries at the same time. No node sits on the bench. You enter several DNS addresses in your router, one per node, and when one goes down there is nothing to switch.</p>
         <p class="cl-try">Try it: pull the plug on a node.</p>
       </div>
     </div>
@@ -2421,11 +2249,11 @@ window.JD=(()=>{
         </div>
         <div class="cl-card cl-upd">
           <h3>Rolling update</h3>
-          <p>Run from the primary node: one Follower at a time, the primary node last. It only moves on once the node it just updated is serving the new version.</p>
+          <p>One Follower at a time, the primary node last. It only moves on once the updated node is serving the new version.</p>
           <div class="cl-upbar" aria-hidden="true"><i id="cl-upbar"></i></div>
-          <div class="cl-up-s" id="cl-ups">All nodes on v0.57.4</div>
+          <div class="cl-up-s" id="cl-ups">All nodes on v1.0.0</div>
           <div class="cl-btns">
-            <button class="jd-btn primary" type="button" id="cl-run">Whole cluster to v0.57.5</button>
+            <button class="jd-btn primary" type="button" id="cl-run">Whole cluster to v1.1.0</button>
             <button class="jd-btn ghost" type="button" id="cl-reset">Reset</button>
           </div>
         </div>
@@ -2441,15 +2269,15 @@ window.JD=(()=>{
     <div class="cl-facts">
       <div>
         <h3>Active-active, no standby</h3>
-        <p>Every node answers queries at the same time, none waits idle. The router hands out several DNS addresses over DHCP, one per node. If one doesn’t answer, the operating system simply asks the next. Nothing to change on the router. A shared virtual IP works too, for example with <code>keepalived</code>.</p>
+        <p>No node waits idle. The router hands out one DNS address per node over DHCP. If one doesn’t answer, the operating system asks the next. A shared virtual IP works too, for example with <code>keepalived</code>.</p>
       </div>
       <div>
         <h3>No automatic failover, by design</h3>
-        <p>No node declares another dead and grabs its address. That rules out split-brain. JustDNS keeps the configuration in sync and shows the state of every node; the operating system’s resolver fallback is the failover.</p>
+        <p>No node declares another dead and grabs its address. That rules out split-brain. The failover is the operating system’s resolver fallback.</p>
       </div>
       <div>
         <h3>One place to manage</h3>
-        <p>Whatever you change on the primary node flows across the full mesh to every node: settings, lists, Rewrites, devices, schedules, accounts, certificates. Followers answer DNS but are read-only. The feature is off by default.</p>
+        <p>Whatever you change on the primary node flows to every node: settings, lists, Rewrites, devices, schedules, accounts, certificates. Followers answer DNS, read-only. Off by default.</p>
       </div>
     </div>
     <p class="cl-note">Demo, sped up. Devices, queries per second and counters are sample values.</p>
@@ -2462,7 +2290,7 @@ window.JD=(()=>{
   if(!root)return;
   const RM=(window.JD&&JD.reduced)||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
-  const OLD='v0.57.4',NEW='v0.57.5';
+  const OLD='v1.0.0',NEW='v1.1.0';
 
   // Build node cards
   const grid=$('.cl-grid');
@@ -3122,7 +2950,7 @@ window.JD=(()=>{
       <h3 class="ts-wall-h">By the numbers.</h3>
       <ul class="ts-grid">
         <li class="ts-n ts-n-a"><div class="ts-big"><span class="ts-sr">0</span><span class="ts-reel" aria-hidden="true" data-v="0"></span></div><p><strong>Cloud accounts.</strong> No accounts, no cloud. The log stays local and never leaves your machine.</p></li>
-        <li class="ts-n ts-n-b"><div class="ts-big"><span class="ts-sr">4 Nodes</span><span class="ts-reel" aria-hidden="true" data-v="4"></span><small aria-hidden="true">Nodes</small></div><p>as equals in one cluster. Change something on one and it flows to all the others.</p></li>
+        <li class="ts-n ts-n-b"><div class="ts-big"><span class="ts-sr">8 Nodes</span><span class="ts-reel" aria-hidden="true" data-v="8"></span><small aria-hidden="true">Nodes</small></div><p>as equals in one cluster. Change something on one and it flows to all the others.</p></li>
         <li class="ts-n ts-n-c"><div class="ts-big"><span class="ts-sr">5</span><span class="ts-reel" aria-hidden="true" data-v="5"></span></div><p>checks on every query: block lists, CNAME uncloaking, phishing and NRD, response IP, DNSSEC.</p></li>
         <li class="ts-n ts-n-d"><div class="ts-big"><span class="ts-sr">less than 1 ms</span><span class="ts-lt" aria-hidden="true">&lt;</span><span class="ts-reel" aria-hidden="true" data-v="1"></span><small aria-hidden="true">ms</small></div><p>for repeat queries from the warm cache.</p></li>
         <li class="ts-n ts-n-e"><div class="ts-big"><span class="ts-sr">6</span><span class="ts-reel" aria-hidden="true" data-v="6"></span></div><p>templates for Conditional Forwarding: FRITZ!Box, OPNsense/pfSense, UniFi, Tailscale, Active Directory and generic router.</p></li>
@@ -3516,7 +3344,7 @@ window.JD=(()=>{
 <section id="rekursiv" class="rk-root" aria-labelledby="rk-h">
   <div class="jd-wrap">
     <div class="rk-top">
-      <span class="rk-pill"><i></i>New in v0.57 · Recursive resolution</span>
+      <span class="rk-pill"><i></i>Recursive resolution</span>
       <h2 class="jd-h2" id="rk-h">Ask the source. <span class="jd-grad">Not the middleman.</span></h2>
       <p class="jd-lead">Every website has an address that has to be looked up first. Today a provider does that for you and sees everything along the way. With recursive resolution, JustDNS looks it up itself, step by step, and everyone involved learns only a small piece.</p>
       <div class="rk-seg" role="group" aria-label="How JustDNS looks things up">
@@ -3883,7 +3711,7 @@ window.JD=(()=>{
         <li class="fn-li">
           <h3 class="fn-q"><button type="button" class="fn-item" id="fn-b4" aria-expanded="false" aria-controls="fn-p4"><span class="fn-idx" aria-hidden="true">04</span><span class="fn-name">Blocked services</span><span class="fn-plus" aria-hidden="true"></span></button></h3>
           <div class="fn-panel" id="fn-p4" role="region" aria-labelledby="fn-b4"><div><div class="fn-pin">
-            <p>Whole services behind a single switch, for the entire network or per device. The catalogue bundles the domains that <b>TikTok, YouTube, Netflix, Discord</b> and more depend on.</p>
+            <p>Whole services behind a single switch, for the entire network or per device. The catalogue bundles the domains of <b>176 services in 17 categories</b>, from TikTok and YouTube through streaming and gaming to AI services.</p>
             <svg class="fn-vis" viewBox="0 0 320 100" aria-hidden="true">
               <rect class="fn-vs" x="6" y="8" width="148" height="36" rx="10"/><text x="20" y="30">TikTok</text><rect class="fn-vfs" x="106" y="18" width="34" height="16" rx="8"/><circle class="fn-vf" cx="132" cy="26" r="5"/>
               <rect class="fn-vs" x="166" y="8" width="148" height="36" rx="10"/><text x="180" y="30">YouTube</text><rect class="fn-vs" x="266" y="18" width="34" height="16" rx="8"/><circle class="fn-vs" cx="274" cy="26" r="5"/>
@@ -4063,7 +3891,7 @@ window.JD=(()=>{
       </nav>
       <div class="fn-fbase">
         <a href="https://www.justdns.justfuture.at">www.justdns.justfuture.at</a>
-        <span>v0.57.5, Stable</span>
+        <span>v1.1.0, Stable</span>
       </div>
     </div>
   </footer>
@@ -4309,6 +4137,19 @@ window.JD=(()=>{
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{build();kick();});
 })();
 </script>
+
+</main>
+<script>
+(()=>{
+  const nav=document.getElementById('jdNav'),bar=document.getElementById('jdProgress');
+  JD.onScroll(()=>{nav.classList.toggle('scrolled',scrollY>20);const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';});
+  const m=document.getElementById('jdMenu'),l=document.getElementById('jdNavList');
+  m.addEventListener('click',()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'Close':'Menu';});
+  l.addEventListener('click',e=>{if(e.target.closest('a')){l.classList.remove('open');m.setAttribute('aria-expanded','false');m.textContent='Menu';}});
+})();
+</script>
+</body>
+</html>
 
 </main>
 <script>
