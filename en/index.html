@@ -3154,6 +3154,7 @@ window.JD=(()=>{
 .zh-facts div{border-top:1px solid var(--line);padding-top:14px}
 .zh-facts h3{margin:0 0 8px;font:700 clamp(19px,1.9vw,25px)/1.25 var(--f-display);letter-spacing:-.015em;color:var(--signal)}
 .zh-facts p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.zh-beta{display:inline-block;vertical-align:.18em;margin-left:8px;border:1px solid rgba(242,180,74,.5);color:var(--amber);border-radius:999px;padding:3px 9px;font:600 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:1100px){.zh-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   .zh-stage,.zh-facts{grid-template-columns:1fr}
@@ -3167,7 +3168,7 @@ window.JD=(()=>{
     <div class="zh-top">
       <span class="zh-pill"><i></i>Modules · for your home network</span>
       <h2 class="jd-h2" id="zh-h">Your home network gets <span class="jd-grad">names.</span></h2>
-      <p class="jd-lead">No more IP addresses and port numbers on sticky notes. JustDNS answers its own names under <code>.justdns</code>: one start page for all services, short addresses for each of them, plus your own zones, SSH in the browser and real certificates. All modules: each starts off and is switched on in the Modules tab.</p>
+      <p class="jd-lead">No more IP addresses and port numbers on sticky notes. JustDNS answers its own names under <code>.justdns</code>: one start page for all services, short addresses for each of them, plus your own zones, SSH in the browser, real certificates and a DHCP server of your own. All modules: each starts off, one switch in the Modules tab is enough, and the settings are part of the backup.</p>
     </div>
 
     <div class="zh-board">
@@ -3209,8 +3210,8 @@ window.JD=(()=>{
         <p>Real certificates from Let's Encrypt or ZeroSSL via DNS-01, wildcards included, through Cloudflare, deSEC, Hetzner or RFC 2136. Renews itself 30 days before expiry, usable for JustPort, JustZone and the dashboard.</p>
       </div>
       <div>
-        <h3>All optional</h3>
-        <p>Every module starts off. One switch in the Modules tab and it is there. Nothing to do on update, the settings are part of the backup.</p>
+        <h3>JustDHCP <span class="zh-beta">Beta</span></h3>
+        <p>A DHCP server for your own network: several pools per subnet or VLAN, fixed addresses by MAC, lease table and events at a glance. Addresses handed out become A records in the <code>dhcp</code> zone automatically. In a cluster the leases travel along.</p>
       </div>
     </div>
   </div>
@@ -3808,6 +3809,21 @@ window.JD=(()=>{
               <rect class="fn-vfs" x="234" y="14" width="80" height="32" rx="8"/><text x="274" y="34" text-anchor="middle" class="fn-vtA">healthy?</text>
               <path class="fn-vm" d="M274 50v18q0 10-10 10H60q-10 0-10-10V50" stroke-dasharray="4 4"/><path class="fn-vm" d="M45 56l5-6 5 6"/>
               <text x="162" y="96" text-anchor="middle" style="fill:var(--amber)">otherwise rollback</text>
+            </svg>
+          </div></div></div>
+        </li>
+        <li class="fn-li">
+          <h3 class="fn-q"><button type="button" class="fn-item" id="fn-b12" aria-expanded="false" aria-controls="fn-p12"><span class="fn-idx" aria-hidden="true">12</span><span class="fn-name">Moving over from Pi-hole and AdGuard</span><span class="fn-plus" aria-hidden="true"></span></button></h3>
+          <div class="fn-panel" id="fn-p12" role="region" aria-labelledby="fn-b12"><div><div class="fn-pin">
+            <p>JustDNS pulls blocks, allows, blocklist subscriptions and devices straight out of <b>Pi-hole</b> (v5 and v6) and <b>AdGuard Home</b>, live over their API or from a file. A preview shows what will arrive first, and areas can be deselected one by one. It only <b>adds</b>, nothing existing is touched. Accounts and passwords never come along.</p>
+            <svg class="fn-vis" viewBox="0 0 320 100" aria-hidden="true">
+              <rect class="fn-vs" x="6" y="8" width="96" height="30" rx="8"/><text x="54" y="28" text-anchor="middle">Pi-hole</text>
+              <rect class="fn-vs" x="6" y="46" width="96" height="30" rx="8"/><text x="54" y="66" text-anchor="middle">AdGuard</text>
+              <path class="fn-vm" d="M102 23h48q10 0 10 10v12h26"/>
+              <path class="fn-vm" d="M102 61h48q10 0 10-10v-6"/>
+              <path class="fn-vm" d="M181 40l5 5-5 5"/>
+              <rect class="fn-vfs" x="192" y="28" width="122" height="34" rx="10"/><text x="253" y="50" text-anchor="middle" class="fn-vtA">JustDNS</text>
+              <text x="54" y="94" text-anchor="middle" style="fill:var(--dim)">API or file</text>
             </svg>
           </div></div></div>
         </li>
