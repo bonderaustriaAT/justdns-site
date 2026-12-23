@@ -110,9 +110,8 @@ window.JD=(()=>{
       <li><a href="#durchleuchten">Privatsphäre</a></li>
       <li><a href="#ausprobieren">Ausprobieren</a></li>
       <li><a href="#weiche">Conditional Forwarding</a></li>
-      <li><a href="#mesh">HA-Cluster</a></li>
+      <li><a href="#cluster">HA-Cluster</a></li>
       <li><a href="#tresor">Verschlüsselung</a></li>
-      <li><a href="#zuhause">Module</a></li>
       <li><a href="#fn-install">Installieren</a></li>
     </ul>
     <a class="jd-btn primary jd-cta" href="https://github.com/bonderaustriaAT/JustDNS">Auf GitHub</a>
@@ -183,7 +182,7 @@ window.JD=(()=>{
     <div class="hx-inner">
       <div class="jd-wrap">
         <div class="hx-copy">
-          <a class="hx-pill" href="#zuhause"><span class="hx-pill-tag">Neu in v0.57<span class="hx-sr">:</span></span>Eigene Zonen, Kurzadressen, SSH und Zertifikate<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="hx-pill" href="#zuhause"><span class="hx-pill-tag">Module<span class="hx-sr">:</span></span>Eigene Zonen, Kurzadressen, SSH und Zertifikate<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="hx-hgrid">
             <h1 class="hx-h hx-ha" id="hx-title">Dein Netz redet.<br><span class="hx-mute">Ununterbrochen.</span></h1>
             <p class="hx-h hx-hb">Jetzt ist<br><span class="jd-grad">Ruhe.</span></p>
@@ -1984,177 +1983,6 @@ window.JD=(()=>{
 })();
 </script>
 
-<!-- mesh -->
-<style>
-.ha-root{position:relative;height:340svh;background:radial-gradient(120% 70% at 50% 0%,#0b1615 0%,var(--bg) 60%)}
-.ha-stage{position:sticky;top:64px;height:calc(100svh - 64px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
-.ha-head{padding-top:clamp(20px,5vh,56px);text-align:center}
-.ha-head .jd-eyebrow{margin-bottom:14px}
-.ha-lines{position:relative;height:clamp(110px,17vh,190px);max-width:1100px;margin:0 auto}
-.ha-line{position:absolute;inset:0;margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(34px,5.6vw,84px);line-height:.98;letter-spacing:-.035em;text-wrap:balance;opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.ha-line.ha-on{opacity:1;transform:none}
-.ha-line em{font-style:normal;color:var(--signal)}
-.ha-line .ha-red{color:var(--red)}
-.ha-svgwrap{position:relative;min-height:0}
-.ha-svg{position:absolute;inset:0;width:100%;height:100%}
-.ha-foot{display:flex;justify-content:center;gap:clamp(16px,4vw,56px);flex-wrap:wrap;padding:0 16px clamp(18px,4vh,40px)}
-.ha-stat{text-align:center;min-width:140px}
-.ha-stat b{display:block;font:700 clamp(30px,3.6vw,52px)/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.ha-stat span{font:500 12px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.ha-stat.ha-ok b{color:var(--signal)}
-.ha-steps{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:2}
-.ha-steps i{width:6px;height:22px;border-radius:3px;background:var(--line-2);transition:background .4s}
-.ha-steps i.ha-on{background:var(--signal)}
-.ha-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:640px){.ha-steps{display:none}.ha-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ha-stat{min-width:0}.ha-stat b{font-size:28px}.ha-stat span{font-size:11px;letter-spacing:.04em}}
-@media (prefers-reduced-motion:reduce){
-  .ha-root{height:auto}
-  .ha-stage{position:relative;top:0;height:auto;min-height:640px}
-  .ha-lines{height:auto}
-  .ha-line{position:relative;opacity:1;transform:none;font-size:clamp(28px,4vw,52px);margin-bottom:12px}
-  .ha-svgwrap{height:420px}
-}
-</style>
-<section id="mesh" class="ha-root" aria-labelledby="ha-title">
-  <div class="ha-stage">
-    <div class="ha-head jd-wrap">
-      <p class="jd-eyebrow" id="ha-title">Active-Active-Mesh</p>
-      <div class="ha-lines">
-        <p class="ha-line ha-on" data-i="0">Die meisten Netze hängen an <span class="ha-red">einem</span> DNS-Server.</p>
-        <p class="ha-line" data-i="1">JustDNS: bis zu vier Nodes. <em>Alle aktiv. Gleichzeitig.</em></p>
-        <p class="ha-line" data-i="2">Im Router stehen einfach <em>alle Adressen.</em></p>
-        <p class="ha-line" data-i="3">Eine Node fällt aus. <em>Am Router: nichts zu tun.</em></p>
-      </div>
-    </div>
-    <div class="ha-svgwrap"><svg class="ha-svg" id="ha-svg" aria-hidden="true"></svg>
-      <div class="ha-steps" aria-hidden="true"><i class="ha-on"></i><i></i><i></i><i></i></div>
-    </div>
-    <div class="ha-foot">
-      <div class="ha-stat ha-ok"><b id="ha-avail">100 %</b><span>DNS-Verfügbarkeit</span></div>
-      <div class="ha-stat"><b id="ha-active">1</b><span>Nodes antworten</span></div>
-      <div class="ha-stat"><b id="ha-router">0</b><span>Änderungen am Router</span></div>
-    </div>
-    <p class="ha-sr">JustDNS läuft als Active-Active-Mesh mit bis zu vier Nodes. Alle Nodes beantworten Anfragen gleichzeitig, im Router werden alle Adressen eingetragen. Fällt eine Node aus, nutzen die Geräte die anderen Adressen weiter, am Router muss nichts geändert werden.</p>
-  </div>
-</section>
-<script>
-(()=>{
-  const root=document.getElementById('mesh'),svg=document.getElementById('ha-svg'),wrap=svg.parentNode;
-  const lines=[...root.querySelectorAll('.ha-line')],steps=[...root.querySelectorAll('.ha-steps i')];
-  const elAvail=document.getElementById('ha-avail'),elActive=document.getElementById('ha-active');
-  const NS='http://www.w3.org/2000/svg';
-  const IPS=['192.168.20.53','192.168.20.54','192.168.20.55','192.168.20.56'];
-  let phase=0,W=0,H=0,geo=null,dots=[],running=false,last=0,spawnAcc=0;
-  const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
-  function layout(){
-    W=wrap.clientWidth;H=wrap.clientHeight;if(W<10||H<10)return;
-    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';
-    const mobile=W<640;
-    const rw=mobile?W-32:Math.min(W-80,640),rh=mobile?92:84;
-    const rx=(W-rw)/2,ry=mobile?6:Math.max(18,H*.05);
-    const nodes=[];
-    const span=mobile?W-16:Math.min(W-80,1040),gx=span/4;
-    const y=mobile?Math.min(H-110,ry+rh+Math.max(90,H*.34)):Math.min(H-90,ry+rh+Math.max(110,H*.42));
-    for(let i=0;i<4;i++)nodes.push({x:(W-span)/2+gx*i+gx/2,y,w:gx-8});
-    const g=mk('g',{});
-    // mesh
-    const mesh=mk('g',{},g);
-    for(let a=0;a<4;a++)for(let b=a+1;b<4;b++){
-            const A=nodes[a],B=nodes[b],my=Math.max(A.y,B.y)+56+(b-a)*16;
-      const off=mobile?66:90;const d=`M${A.x} ${A.y+off}Q${(A.x+B.x)/2} ${my+40} ${B.x} ${B.y+off}`;
-      mk('path',{d,fill:'none',stroke:'rgba(108,182,255,.22)','stroke-width':1.2,'stroke-dasharray':'3 5','data-a':a,'data-b':b,class:'ha-mesh'},mesh);
-    }
-    // router
-    const rg=mk('g',{class:'ha-routerg'},g);
-    mk('rect',{x:rx,y:ry,width:rw,height:rh,rx:14,fill:'#0e1a1a',stroke:'rgba(160,220,195,.22)'},rg);
-    const t=mk('text',{x:rx+16,y:ry+24,fill:'#93aba2','font-family':'IBM Plex Mono','font-size':11.5,'letter-spacing':'1.4'},rg);t.textContent='ROUTER · DHCP · DNS-SERVER';
-    const ipEls=[];
-    IPS.forEach((ip,i)=>{
-      const cols=mobile?2:4,cx=rx+16+(i%cols)*((rw-32)/cols),cy=ry+(mobile?48+Math.floor(i/cols)*22:56);
-      const e=mk('text',{x:cx,y:cy,fill:'#e8f1ec','font-family':'IBM Plex Mono','font-size':mobile?11.5:12.5},rg);
-      e.textContent=ip;ipEls.push(e);
-    });
-    // node links + nodes
-    const links=[],ng=[];
-    nodes.forEach((n,i)=>{
-      const d=`M${W/2} ${ry+rh}C${W/2} ${ry+rh+40} ${n.x} ${n.y-80} ${n.x} ${n.y-34}`;
-      links.push(mk('path',{d,fill:'none',stroke:'rgba(63,214,154,.28)','stroke-width':1.4},g));
-    });
-    nodes.forEach((n,i)=>{
-      const q=mk('g',{transform:`translate(${n.x} ${n.y})`},g);
-      const r=mobile?20:34;
-      const ring=mk('circle',{r,fill:'#0a1213',stroke:'#3fd69a','stroke-width':mobile?4.5:7},q);
-      const core=mk('circle',{r:r*.36,fill:'#3fd69a'},q);
-      const pulse=mk('circle',{r,fill:'none',stroke:'#3fd69a','stroke-width':1.5,opacity:0},q);
-      const lab=mk('text',{y:r+22,'text-anchor':'middle',fill:'#e8f1ec','font-family':'Bricolage Grotesque','font-weight':700,'font-size':mobile?13:16},q);lab.textContent='Node '+(i+1);
-      const st=mk('text',{y:r+(mobile?36:40),'text-anchor':'middle',fill:'#93aba2','font-family':'IBM Plex Mono','font-size':mobile?11:11.5},q);st.textContent=IPS[i];
-      ng.push({q,ring,core,pulse,lab,st,r});
-    });
-    const dotg=mk('g',{},g);
-    geo={nodes,links,ng,ipEls,dotg,mesh,rg,mobile};dots=[];
-    apply(true);
-  }
-  function nodeOn(i){if(phase===0)return i===0;if(phase===3)return i!==1;return true;}
-  function apply(){
-    if(!geo)return;
-    lines.forEach((l,i)=>l.classList.toggle('ha-on',i===phase));
-    steps.forEach((s,i)=>s.classList.toggle('ha-on',i<=phase));
-    const {ng,links,ipEls,rg,mesh}=geo;
-    rg.style.opacity=phase>=2?1:.18;rg.style.transition='opacity .6s';
-    mesh.style.opacity=phase>=1?1:0;mesh.style.transition='opacity .6s';
-    ng.forEach((n,i)=>{
-      const on=nodeOn(i),exists=phase>0||i===0;
-      n.q.style.transition='opacity .6s';n.q.style.opacity=exists?1:.08;
-      const down=phase===3&&i===1;
-      n.ring.setAttribute('stroke',down?'#ff6b5e':'#3fd69a');n.ring.setAttribute('stroke-opacity',down?.5:1);
-      n.core.setAttribute('fill',down?'#3a2321':'#3fd69a');
-      n.st.textContent=down?'ausgefallen':IPS[i];n.st.setAttribute('fill',down?'#ff6b5e':'#93aba2');
-      links[i].style.transition='opacity .6s';links[i].style.opacity=exists?(on?1:.15):0;
-      links[i].setAttribute('stroke',down?'rgba(255,107,94,.35)':'rgba(63,214,154,.28)');
-      links[i].setAttribute('stroke-dasharray',down?'4 6':'none');
-      ipEls[i].setAttribute('fill',phase===3&&i===1?'#5f7a71':'#e8f1ec');
-    });
-    elActive.textContent=[0,1,2,3].filter(nodeOn).length;
-    elAvail.textContent='100 %';
-  }
-  function spawn(){
-    const alive=[0,1,2,3].filter(nodeOn);if(!alive.length)return;
-    const i=alive[Math.floor(Math.random()*alive.length)];
-    const p=geo.links[i],len=p.getTotalLength();
-    const c=mk('circle',{r:3,fill:'#3fd69a'},geo.dotg);
-    dots.push({c,p,len,t:0,i,v:.55+Math.random()*.35});
-  }
-  function tick(ts){
-    if(!running)return;
-    const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
-    if(geo){
-      spawnAcc+=dt*(phase===0?5:12);
-      while(spawnAcc>1){spawnAcc--;spawn();}
-      for(let k=dots.length-1;k>=0;k--){
-        const d=dots[k];d.t+=dt*d.v;
-        if(d.t>=1){
-          const n=geo.ng[d.i];n.pulse.setAttribute('opacity',.8);n.pulse.setAttribute('r',n.r);n.pulse._t=0;
-          d.c.remove();dots.splice(k,1);continue;
-        }
-        const pt=d.p.getPointAtLength(d.len*d.t);d.c.setAttribute('cx',pt.x);d.c.setAttribute('cy',pt.y);
-      }
-      geo.ng.forEach(n=>{if(n.pulse._t!==undefined){n.pulse._t+=dt;const a=Math.max(0,.8-n.pulse._t*1.6);n.pulse.setAttribute('opacity',a);n.pulse.setAttribute('r',n.r+n.pulse._t*30);}});
-    }
-    requestAnimationFrame(tick);
-  }
-  function setPhase(p){if(p!==phase){phase=p;apply();}}
-  if(JD.reduced){
-    lines.forEach(l=>l.classList.add('ha-on'));phase=3;
-    new ResizeObserver(layout).observe(wrap);
-    return;
-  }
-  new ResizeObserver(()=>layout()).observe(wrap);
-  JD.onScroll(()=>{const pr=JD.progress(root);setPhase(pr<.18?0:pr<.45?1:pr<.7?2:3);});
-  JD.onVisible(root,()=>{if(!running){running=true;last=0;requestAnimationFrame(tick);}},()=>{running=false;dots.forEach(d=>d.c.remove());dots=[];});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)running=false;else if(root.getBoundingClientRect().bottom>0&&root.getBoundingClientRect().top<innerHeight&&!running){running=true;last=0;requestAnimationFrame(tick);}});
-})();
-</script>
-
 <!-- cluster -->
 <style>
 .cl-root{position:relative;padding:180px 0 170px;background:radial-gradient(1200px 600px at 70% 10%,rgba(63,214,154,.06),transparent 60%),var(--bg);overflow:hidden}
@@ -2361,11 +2189,11 @@ window.JD=(()=>{
   <div class="jd-wrap">
     <div class="cl-head">
       <div>
-        <p class="jd-eyebrow">Active-Active-Mesh · bis zu vier Nodes</p>
+        <p class="jd-eyebrow">Active-Active-Mesh · bis zu acht Nodes</p>
         <h2 class="jd-h2" id="cl-title">Zieh den Stecker. Das Netz <span class="jd-grad">merkt nichts.</span></h2>
       </div>
       <div>
-        <p class="jd-lead">Ein einzelner DNS-Server ist ein Single Point of Failure: startet er neu oder fällt er aus, steht im ganzen Netz die Namensauflösung. JustDNS läuft auf Wunsch als Active-Active-Mesh aus bis zu vier Nodes, die sich synchron halten und alle gleichzeitig Anfragen beantworten. Keine Node ist Reserve. Im Router trägst du einfach mehrere DNS-Adressen ein, eine pro Node, und fällt eine aus, musst du nichts umstellen.</p>
+        <p class="jd-lead">Ein einzelner DNS-Server ist ein Single Point of Failure: startet er neu oder fällt er aus, steht im ganzen Netz die Namensauflösung. JustDNS läuft auf Wunsch als Active-Active-Mesh aus bis zu acht Nodes, die sich synchron halten und alle gleichzeitig Anfragen beantworten. Keine Node ist Reserve. Im Router trägst du mehrere DNS-Adressen ein, eine pro Node, und fällt eine aus, musst du nichts umstellen.</p>
         <p class="cl-try">Probier es: Zieh an einer Node den Stecker.</p>
       </div>
     </div>
@@ -2421,11 +2249,11 @@ window.JD=(()=>{
         </div>
         <div class="cl-card cl-upd">
           <h3>Rollendes Update</h3>
-          <p>Von der Hauptnode aus: jeder Follower einzeln, die Hauptnode zuletzt. Weiter geht es erst, wenn die eben aktualisierte Node die neue Version ausliefert.</p>
+          <p>Jeder Follower einzeln, die Hauptnode zuletzt. Weiter geht es erst, wenn die aktualisierte Node die neue Version ausliefert.</p>
           <div class="cl-upbar" aria-hidden="true"><i id="cl-upbar"></i></div>
-          <div class="cl-up-s" id="cl-ups">Alle Nodes auf v0.57.4</div>
+          <div class="cl-up-s" id="cl-ups">Alle Nodes auf v1.0.0</div>
           <div class="cl-btns">
-            <button class="jd-btn primary" type="button" id="cl-run">Ganzen Cluster auf v0.57.5</button>
+            <button class="jd-btn primary" type="button" id="cl-run">Ganzen Cluster auf v1.1.0</button>
             <button class="jd-btn ghost" type="button" id="cl-reset">Zurücksetzen</button>
           </div>
         </div>
@@ -2441,15 +2269,15 @@ window.JD=(()=>{
     <div class="cl-facts">
       <div>
         <h3>Active-Active, keine Reserve</h3>
-        <p>Alle Nodes beantworten gleichzeitig Anfragen, keine wartet passiv. Der Router verteilt per DHCP mehrere DNS-Adressen, eine pro Node. Antwortet eine nicht, fragt das Betriebssystem einfach die nächste. Am Router stellst du nichts um. Alternativ geht eine gemeinsame virtuelle IP, etwa mit <code>keepalived</code>.</p>
+        <p>Keine Node wartet passiv. Der Router verteilt per DHCP eine DNS-Adresse pro Node. Antwortet eine nicht, fragt das Betriebssystem die nächste. Alternativ geht eine gemeinsame virtuelle IP, etwa mit <code>keepalived</code>.</p>
       </div>
       <div>
         <h3>Bewusst kein automatisches Failover</h3>
-        <p>Keine Node erklärt eine andere für tot und reißt deren Adresse an sich. Das vermeidet Split-Brain. JustDNS hält die Konfiguration synchron und zeigt den Zustand jeder Node; der Resolver-Rückfall des Betriebssystems ist das Failover.</p>
+        <p>Keine Node erklärt eine andere für tot und reißt deren Adresse an sich. Das vermeidet Split-Brain. Das Failover macht der Resolver-Rückfall des Betriebssystems.</p>
       </div>
       <div>
         <h3>Eine Stelle zum Verwalten</h3>
-        <p>Was du auf der Hauptnode änderst, fließt über das vollständige Mesh zu allen: Einstellungen, Listen, Rewrites, Geräte, Zeitpläne, Konten, Zertifikate. Follower beantworten DNS, sind aber nur-lesend. Die Funktion ist standardmäßig aus.</p>
+        <p>Was du auf der Hauptnode änderst, fließt zu allen: Einstellungen, Listen, Rewrites, Geräte, Zeitpläne, Konten, Zertifikate. Follower beantworten DNS, sind nur-lesend. Standardmäßig aus.</p>
       </div>
     </div>
     <p class="cl-note">Demo, zeitlich gerafft. Geräte, Anfragen pro Sekunde und Zähler sind Beispielwerte.</p>
@@ -2462,7 +2290,7 @@ window.JD=(()=>{
   if(!root)return;
   const RM=(window.JD&&JD.reduced)||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
-  const OLD='v0.57.4',NEW='v0.57.5';
+  const OLD='v1.0.0',NEW='v1.1.0';
 
   // Node-Karten erzeugen
   const grid=$('.cl-grid');
@@ -3122,7 +2950,7 @@ window.JD=(()=>{
       <h3 class="ts-wall-h">In Zahlen.</h3>
       <ul class="ts-grid">
         <li class="ts-n ts-n-a"><div class="ts-big"><span class="ts-sr">0</span><span class="ts-reel" aria-hidden="true" data-v="0"></span></div><p><strong>Cloud-Konten.</strong> Keine Konten, keine Cloud. Das Protokoll liegt lokal und verlässt deine Maschine nie.</p></li>
-        <li class="ts-n ts-n-b"><div class="ts-big"><span class="ts-sr">4 Nodes</span><span class="ts-reel" aria-hidden="true" data-v="4"></span><small aria-hidden="true">Nodes</small></div><p>gleichberechtigt im Cluster. Was du auf einem änderst, fließt zu allen anderen.</p></li>
+        <li class="ts-n ts-n-b"><div class="ts-big"><span class="ts-sr">8 Nodes</span><span class="ts-reel" aria-hidden="true" data-v="8"></span><small aria-hidden="true">Nodes</small></div><p>gleichberechtigt im Cluster. Was du auf einem änderst, fließt zu allen anderen.</p></li>
         <li class="ts-n ts-n-c"><div class="ts-big"><span class="ts-sr">5</span><span class="ts-reel" aria-hidden="true" data-v="5"></span></div><p>Prüfungen für jede Anfrage: Blocklisten, CNAME-Uncloaking, Phishing und NRD, Antwort-IP, DNSSEC.</p></li>
         <li class="ts-n ts-n-d"><div class="ts-big"><span class="ts-sr">weniger als 1 ms</span><span class="ts-lt" aria-hidden="true">&lt;</span><span class="ts-reel" aria-hidden="true" data-v="1"></span><small aria-hidden="true">ms</small></div><p>für wiederholte Anfragen aus dem warmen Cache.</p></li>
         <li class="ts-n ts-n-e"><div class="ts-big"><span class="ts-sr">6</span><span class="ts-reel" aria-hidden="true" data-v="6"></span></div><p>Vorlagen für Conditional Forwarding: FRITZ!Box, OPNsense/pfSense, UniFi, Tailscale, Active Directory und Router allgemein.</p></li>
@@ -3326,6 +3154,7 @@ window.JD=(()=>{
 .zh-facts div{border-top:1px solid var(--line);padding-top:14px}
 .zh-facts h3{margin:0 0 8px;font:700 clamp(19px,1.9vw,25px)/1.25 var(--f-display);letter-spacing:-.015em;color:var(--signal)}
 .zh-facts p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.zh-beta{display:inline-block;vertical-align:.18em;margin-left:8px;border:1px solid rgba(242,180,74,.5);color:var(--amber);border-radius:999px;padding:3px 9px;font:600 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:1100px){.zh-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
   .zh-stage,.zh-facts{grid-template-columns:1fr}
@@ -3339,7 +3168,7 @@ window.JD=(()=>{
     <div class="zh-top">
       <span class="zh-pill"><i></i>Module · fürs Heimnetz</span>
       <h2 class="jd-h2" id="zh-h">Dein Heimnetz bekommt <span class="jd-grad">Namen.</span></h2>
-      <p class="jd-lead">Schluss mit IP-Adressen und Portnummern auf Zetteln. JustDNS beantwortet eigene Namen unter <code>.justdns</code> selbst: eine Startseite für alle Dienste, kurze Adressen für jeden einzelnen, dazu eigene Zonen, SSH im Browser und echte Zertifikate. Alles Module: jedes startet aus und lässt sich im Reiter Module einschalten.</p>
+      <p class="jd-lead">Schluss mit IP-Adressen und Portnummern auf Zetteln. JustDNS beantwortet eigene Namen unter <code>.justdns</code> selbst: eine Startseite für alle Dienste, kurze Adressen für jeden einzelnen, dazu eigene Zonen, SSH im Browser, echte Zertifikate und einen eigenen DHCP-Server. Alles Module: jedes startet aus, ein Schalter im Reiter Module genügt, und die Einstellungen sind Teil des Backups.</p>
     </div>
 
     <div class="zh-board">
@@ -3381,8 +3210,8 @@ window.JD=(()=>{
         <p>Echte Zertifikate von Let's Encrypt oder ZeroSSL per DNS-01, auch Wildcards, über Cloudflare, deSEC, Hetzner oder RFC 2136. Erneuert sich 30 Tage vor Ablauf selbst, nutzbar für JustPort, JustZone und das Dashboard.</p>
       </div>
       <div>
-        <h3>Alles optional</h3>
-        <p>Jedes Modul startet aus. Ein Schalter im Reiter Module, und es ist da. Beim Update ist nichts zu tun, die Einstellungen sind Teil des Backups.</p>
+        <h3>JustDHCP <span class="zh-beta">Beta</span></h3>
+        <p>DHCP-Server im eigenen Netz: mehrere Pools je Subnetz oder VLAN, feste Adressen per MAC, Lease-Tabelle und Ereignisse im Blick. Vergebene Adressen landen automatisch als A-Record in der Zone <code>dhcp</code>. Im Cluster werden die Leases mitgeführt.</p>
       </div>
     </div>
   </div>
@@ -3516,7 +3345,7 @@ window.JD=(()=>{
 <section id="rekursiv" class="rk-root" aria-labelledby="rk-h">
   <div class="jd-wrap">
     <div class="rk-top">
-      <span class="rk-pill"><i></i>Neu in v0.57 · Rekursive Auflösung</span>
+      <span class="rk-pill"><i></i>Rekursive Auflösung</span>
       <h2 class="jd-h2" id="rk-h">Frag die Quelle. <span class="jd-grad">Nicht den Mittelsmann.</span></h2>
       <p class="jd-lead">Jede Webseite hat eine Adresse, die erst nachgeschlagen werden muss. Heute erledigt das ein Anbieter für dich und sieht dabei alles. Mit der rekursiven Auflösung schlägt JustDNS selbst nach, Schritt für Schritt, und jeder Beteiligte erfährt nur ein kleines Stück.</p>
       <div class="rk-seg" role="group" aria-label="Wie JustDNS nachschlägt">
@@ -3883,7 +3712,7 @@ window.JD=(()=>{
         <li class="fn-li">
           <h3 class="fn-q"><button type="button" class="fn-item" id="fn-b4" aria-expanded="false" aria-controls="fn-p4"><span class="fn-idx" aria-hidden="true">04</span><span class="fn-name">Dienste blocken</span><span class="fn-plus" aria-hidden="true"></span></button></h3>
           <div class="fn-panel" id="fn-p4" role="region" aria-labelledby="fn-b4"><div><div class="fn-pin">
-            <p>Ganze Dienste mit einem Schalter, für das ganze Netz oder pro Gerät. Der Katalog bündelt die Domains, an denen <b>TikTok, YouTube, Netflix, Discord</b> und weitere hängen.</p>
+            <p>Ganze Dienste mit einem Schalter, für das ganze Netz oder pro Gerät. Der Katalog bündelt die Domains von <b>176 Diensten in 17 Kategorien</b>, von TikTok und YouTube über Streaming und Gaming bis zu KI-Diensten.</p>
             <svg class="fn-vis" viewBox="0 0 320 100" aria-hidden="true">
               <rect class="fn-vs" x="6" y="8" width="148" height="36" rx="10"/><text x="20" y="30">TikTok</text><rect class="fn-vfs" x="106" y="18" width="34" height="16" rx="8"/><circle class="fn-vf" cx="132" cy="26" r="5"/>
               <rect class="fn-vs" x="166" y="8" width="148" height="36" rx="10"/><text x="180" y="30">YouTube</text><rect class="fn-vs" x="266" y="18" width="34" height="16" rx="8"/><circle class="fn-vs" cx="274" cy="26" r="5"/>
@@ -3983,6 +3812,21 @@ window.JD=(()=>{
             </svg>
           </div></div></div>
         </li>
+        <li class="fn-li">
+          <h3 class="fn-q"><button type="button" class="fn-item" id="fn-b12" aria-expanded="false" aria-controls="fn-p12"><span class="fn-idx" aria-hidden="true">12</span><span class="fn-name">Umzug von Pi-hole und AdGuard</span><span class="fn-plus" aria-hidden="true"></span></button></h3>
+          <div class="fn-panel" id="fn-p12" role="region" aria-labelledby="fn-b12"><div><div class="fn-pin">
+            <p>Sperren, Freigaben, Blocklisten-Abos und Geräte holt JustDNS direkt aus <b>Pi-hole</b> (v5 und v6) und <b>AdGuard Home</b>, live über deren API oder aus einer Datei. Vorher zeigt eine Vorschau, was ankommt, Bereiche lassen sich einzeln abwählen. Es wird <b>nur ergänzt</b>, Vorhandenes bleibt. Konten und Passwörter kommen nie mit.</p>
+            <svg class="fn-vis" viewBox="0 0 320 100" aria-hidden="true">
+              <rect class="fn-vs" x="6" y="8" width="96" height="30" rx="8"/><text x="54" y="28" text-anchor="middle">Pi-hole</text>
+              <rect class="fn-vs" x="6" y="46" width="96" height="30" rx="8"/><text x="54" y="66" text-anchor="middle">AdGuard</text>
+              <path class="fn-vm" d="M102 23h48q10 0 10 10v12h26"/>
+              <path class="fn-vm" d="M102 61h48q10 0 10-10v-6"/>
+              <path class="fn-vm" d="M181 40l5 5-5 5"/>
+              <rect class="fn-vfs" x="192" y="28" width="122" height="34" rx="10"/><text x="253" y="50" text-anchor="middle" class="fn-vtA">JustDNS</text>
+              <text x="54" y="94" text-anchor="middle" style="fill:var(--dim)">API oder Datei</text>
+            </svg>
+          </div></div></div>
+        </li>
       </ol>
       <p class="fn-ops-note">Ausführlich, Schritt für Schritt: die Anleitungen im Handbuch.</p>
     </div>
@@ -3995,7 +3839,7 @@ window.JD=(()=>{
         <h2 class="jd-h2" id="fn-h-inst">In drei Befehlen <span class="jd-grad">startklar.</span></h2>
         <p class="jd-lead">Resolver mit Web-Oberfläche plus ein kleiner Updater. Beide Images kommen fertig aus der GitHub Container Registry, gespiegelt auf Docker Hub. Danach übernimmt der Einrichtungs-Assistent.</p>
         <ul class="fn-where" aria-label="Bezugsquellen">
-          <li>Docker Compose</li><li>Raspberry Pi (64-Bit)</li><li>Unraid Community Apps</li><li>GitHub Container Registry</li><li>Docker Hub</li>
+          <li>Docker Compose</li><li>Raspberry Pi (64-Bit)</li><li>Unraid Community Apps</li><li>LXC ohne Docker</li><li>GitHub Container Registry</li><li>Docker Hub</li>
         </ul>
         <p class="fn-req">Voraussetzung für Compose: Docker Engine mit Compose-Plugin, prüfen mit <code>docker compose version</code>.</p>
       </div>
@@ -4004,6 +3848,7 @@ window.JD=(()=>{
         <div class="fn-tabs" role="tablist" aria-label="Plattform">
           <button type="button" class="fn-tab" role="tab" id="fn-t-compose" aria-selected="true" aria-controls="fn-tp-compose">Docker Compose</button>
           <button type="button" class="fn-tab" role="tab" id="fn-t-unraid" aria-selected="false" aria-controls="fn-tp-unraid" tabindex="-1">Unraid</button>
+          <button type="button" class="fn-tab" role="tab" id="fn-t-lxc" aria-selected="false" aria-controls="fn-tp-lxc" tabindex="-1">LXC ohne Docker</button>
         </div>
         <div class="fn-term" id="fn-term">
           <div class="fn-tbar">
@@ -4025,6 +3870,17 @@ window.JD=(()=>{
                 <li><div><b>Web-Oberfläche öffnen</b><span>Über das Container-Menü <em>WebUI</em> öffnen. Der Assistent führt durch Konto, Resolver und Aufbewahrung.</span></div></li>
               </ol>
               <p>Kein Terminal nötig, alles in der Unraid-Oberfläche.</p>
+            </div>
+          </div>
+          <div class="fn-tpanel" role="tabpanel" id="fn-tp-lxc" aria-labelledby="fn-t-lxc" hidden>
+            <div class="fn-unraid">
+              <ol>
+                <li><div><b>Debian-Container anlegen</b><span>Unprivilegierter LXC, Debian 13 oder neuer, eigene IP. <em>nesting</em> wird nicht gebraucht.</span></div></li>
+                <li><div><b>Archiv vom Release holen</b><span>Das Archiv für deine Architektur und die Datei <em>SHA256SUMS</em> laden, dann die Prüfsumme vergleichen.</span></div></li>
+                <li><div><b>install.sh starten</b><span>Entpacken und <em>./install.sh</em> ausführen. Es richtet den systemd-Dienst ein und nennt am Ende die Adresse.</span></div></li>
+                <li><div><b>Oberfläche öffnen</b><span><em>https://&lt;IP&gt;:9443</em> aufrufen. Der Assistent führt durch Konto, Resolver und Aufbewahrung.</span></div></li>
+              </ol>
+              <p>Ohne Docker, als gewöhnlicher systemd-Dienst, mit weniger Arbeitsspeicher. Updates laufen weiter per Klick aus der Oberfläche, mit Rücksprung auf die vorige Version. Schritt für Schritt in der Anleitung <em>LXC ohne Docker</em>.</p>
             </div>
           </div>
         </div>
@@ -4063,7 +3919,7 @@ window.JD=(()=>{
       </nav>
       <div class="fn-fbase">
         <a href="https://www.justdns.justfuture.at">www.justdns.justfuture.at</a>
-        <span>v0.57.5, Stable</span>
+        <span>v1.1.0, Stable</span>
       </div>
     </div>
   </footer>
@@ -4203,19 +4059,21 @@ window.JD=(()=>{
   const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!document.getElementById('fn-tp-compose').hidden){typeIt();}}},{threshold:.45});
   io.observe(term);
 
-  const tabs=[document.getElementById('fn-t-compose'),document.getElementById('fn-t-unraid')];
+  const tabs=[...document.querySelectorAll('.fn-tab')];
+  const TMETA=[['~/justdns','Kopiert werden nur die drei Befehle, ohne Prompt und Kommentare.'],['Unraid, Community Apps','Unraid: der Weg über Community Apps, ohne Befehle.'],['Debian-LXC, ohne Docker','Native Installation, Beta. Die Befehle stehen in der Anleitung.']];
   const copyBtn=document.getElementById('fn-copy'),ttl=document.getElementById('fn-ttl'),note=document.getElementById('fn-copy-st');
   const selectTab=(k,focus)=>{
     tabs.forEach((t,j)=>{const on=j===k;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
-    copyBtn.hidden=k!==0;ttl.textContent=k===0?'~/justdns':'Unraid, Community Apps';
-    note.textContent=k===0?'Kopiert werden nur die drei Befehle, ohne Prompt und Kommentare.':'Unraid: der Weg über Community Apps, ohne Befehle.';
+    copyBtn.hidden=k!==0;ttl.textContent=TMETA[k][0];
+    note.textContent=TMETA[k][1];
     if(focus)tabs[k].focus();
     if(k===0){const r=term.getBoundingClientRect();if(r.top<innerHeight*.8&&r.bottom>0)typeIt();}
   };
   tabs.forEach((t,k)=>{
     t.addEventListener('click',()=>selectTab(k));
     t.addEventListener('keydown',e=>{
-      let n=-1;if(e.key==='ArrowRight'||e.key==='ArrowLeft')n=1-k;else if(e.key==='Home')n=0;else if(e.key==='End')n=1;
+      let n=-1;const L=tabs.length;
+      if(e.key==='ArrowRight')n=(k+1)%L;else if(e.key==='ArrowLeft')n=(k-1+L)%L;else if(e.key==='Home')n=0;else if(e.key==='End')n=L-1;
       if(n>=0){e.preventDefault();selectTab(n,true);}
     });
   });
@@ -4309,6 +4167,19 @@ window.JD=(()=>{
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{build();kick();});
 })();
 </script>
+
+</main>
+<script>
+(()=>{
+  const nav=document.getElementById('jdNav'),bar=document.getElementById('jdProgress');
+  JD.onScroll(()=>{nav.classList.toggle('scrolled',scrollY>20);const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';});
+  const m=document.getElementById('jdMenu'),l=document.getElementById('jdNavList');
+  m.addEventListener('click',()=>{const o=l.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'Schließen':'Menü';});
+  l.addEventListener('click',e=>{if(e.target.closest('a')){l.classList.remove('open');m.setAttribute('aria-expanded','false');m.textContent='Menü';}});
+})();
+</script>
+</body>
+</html>
 
 </main>
 <script>
